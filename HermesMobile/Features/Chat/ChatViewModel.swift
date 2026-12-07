@@ -292,6 +292,38 @@ final class StreamActivitySignal {
     }
 }
 
+/// The model/provider a user asked for versus what the server actually ran.
+/// Populated from the `effective_model` / `effective_model_provider` fields of
+/// `POST /api/chat/start`, so the composer can show a fallback (e.g. a routed
+/// or normalized model) instead of silently displaying the resolved one.
+struct ModelTurnAttribution: Equatable {
+    let requestedModel: String?
+    let requestedProvider: String?
+    let actualModel: String?
+    let actualProvider: String?
+
+    var modelDiffered: Bool {
+        Self.nonEmpty(requestedModel) != nil
+            && Self.nonEmpty(actualModel) != nil
+            && Self.nonEmpty(requestedModel) != Self.nonEmpty(actualModel)
+    }
+
+    var providerDiffered: Bool {
+        Self.nonEmpty(requestedProvider) != nil
+            && Self.nonEmpty(actualProvider) != nil
+            && Self.nonEmpty(requestedProvider) != Self.nonEmpty(actualProvider)
+    }
+
+    var didDiffer: Bool {
+        modelDiffered || providerDiffered
+    }
+
+    private static func nonEmpty(_ value: String?) -> String? {
+        let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed?.isEmpty == false ? trimmed : nil
+    }
+}
+
 @MainActor
 @Observable
 final class ChatViewModel {
@@ -602,6 +634,13 @@ final class ChatViewModel {
     private var currentModel: String?
     private var currentModelProvider: String?
     private var currentProfile: String?
+    // Requested vs actual model/provider for the most recent chat start, so the
+    // composer can surface a server-resolved fallback (routing/normalization)
+    // instead of silently dropping the user's request.
+    private var activeTurnRequestedModel: String?
+    private var activeTurnRequestedProvider: String?
+    private var activeTurnActualModel: String?
+    private var activeTurnActualProvider: String?
     private let isCLISession: Bool
     private let server: URL
     let client: APIClient
@@ -804,6 +843,22 @@ final class ChatViewModel {
         currentModelProvider
     }
 
+    /// Requested vs actual model/provider for the most recent turn, when the
+    /// server reported them via chat-start's `effective_model` fields.
+    var activeTurnModelAttribution: ModelTurnAttribution? {
+        let requestedModel = Self.nonEmpty(activeTurnRequestedModel)
+        let requestedProvider = Self.nonEmpty(activeTurnRequestedProvider)
+        let actualModel = Self.nonEmpty(activeTurnActualModel) ?? Self.nonEmpty(currentModel)
+        let actualProvider = Self.nonEmpty(activeTurnActualProvider) ?? Self.nonEmpty(currentModelProvider)
+        guard requestedModel != nil || actualModel != nil else { return nil }
+        return ModelTurnAttribution(
+            requestedModel: requestedModel,
+            requestedProvider: requestedProvider,
+            actualModel: actualModel,
+            actualProvider: actualProvider
+        )
+    }
+
     var selectedWorkspacePath: String? {
         currentWorkspace
     }
@@ -826,12 +881,29 @@ final class ChatViewModel {
             return String(localized: "Model")
         }
 
+        let actualTitle = displayTitle(forModel: currentModel, provider: currentModelProvider)
+
+        // When the server resolved a different model than the one requested, show
+        // "requested → actual" so the fallback is visible instead of silent.
+        if let attribution = activeTurnModelAttribution,
+           attribution.modelDiffered,
+           let requestedModel = attribution.requestedModel {
+            let requestedTitle = displayTitle(
+                forModel: requestedModel,
+                provider: attribution.requestedProvider
+            )
+            return "\(requestedTitle) → \(actualTitle)"
+        }
+
+        return actualTitle
+    }
+
+    private func displayTitle(forModel model: String, provider: String?) -> String {
         let catalogName = modelCatalogGroups
             .flatMap(\.models)
-            .firstMatchingSelection(modelID: currentModel, providerID: currentModelProvider)?
+            .firstMatchingSelection(modelID: model, providerID: provider)?
             .displayName
-
-        return catalogName ?? Self.compactModelTitle(currentModel)
+        return catalogName ?? Self.compactModelTitle(model)
     }
 
     func isSelectedProfile(_ profile: ProfileSummary) -> Bool {
@@ -976,6 +1048,31 @@ final class ChatViewModel {
         }
     }
 
+    /// Records the requested model/provider for the turn and applies the server's
+    /// resolved (effective) values, so `currentModel`/`currentModelProvider` track
+    /// what the server actually ran rather than what the composer requested.
+    private func applyChatStartAttribution(
+        _ response: ChatStartResponse,
+        requestedModel: String?,
+        requestedProvider: String?
+    ) {
+        activeTurnRequestedModel = Self.nonEmpty(requestedModel)
+        activeTurnRequestedProvider = Self.nonEmpty(requestedProvider)
+
+        let effectiveModel = Self.nonEmpty(response.effectiveModel)
+        let effectiveProvider = Self.nonEmpty(response.effectiveModelProvider)
+
+        if let effectiveModel {
+            currentModel = effectiveModel
+        }
+        if let effectiveProvider {
+            currentModelProvider = effectiveProvider
+        }
+
+        activeTurnActualModel = effectiveModel ?? activeTurnRequestedModel
+        activeTurnActualProvider = effectiveProvider ?? activeTurnRequestedProvider
+    }
+
     func loadComposerConfiguration() async {
         if isLoadingComposerConfiguration {
             needsComposerConfigurationReload = true
@@ -991,7 +1088,7 @@ final class ChatViewModel {
 
             let initialState = composerConfigurationState
             let result = await ChatComposerConfigLoader(client: client)
-                .loadConfiguration(from: initialState)
+                .loadConfiguration(from: initialState, sessionID: sessionID)
 
             // The load now runs concurrently with the transcript fetch, so a
             // view that disappears mid-flight cancels it. Applying a partial
@@ -1153,7 +1250,8 @@ final class ChatViewModel {
 
         guard let response = try? await client.reasoning(
             model: Self.nonEmpty(currentModel),
-            provider: Self.nonEmpty(currentModelProvider)
+            provider: Self.nonEmpty(currentModelProvider),
+            sessionID: Self.nonEmpty(sessionID)
         ) else {
             if token == reasoningGatingFetchToken {
                 supportedReasoningEfforts = nil

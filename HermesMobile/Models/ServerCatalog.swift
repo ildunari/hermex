@@ -3,6 +3,12 @@ import Foundation
 struct ChatStartResponse: Decodable, Equatable {
     let streamId: String?
     let sessionId: String?
+    /// The model the server actually resolved for this run (after fallback /
+    /// normalization). `nil` on servers that do not echo it — callers fall back
+    /// to the requested model.
+    let effectiveModel: String?
+    /// The provider the server actually resolved for this run.
+    let effectiveModelProvider: String?
     let error: String?
 }
 

@@ -25,27 +25,29 @@ extension APIClient {
         )
     }
 
-    /// Reasoning status for a specific model/provider (`GET /api/reasoning`).
+    /// Reasoning status for a specific model/provider/session (`GET /api/reasoning`).
     /// Passing the session's current model + provider makes `supported_efforts`
-    /// model-accurate (mirrors the upstream WebUI composer chip, issue #18);
-    /// with no params the server resolves the config default model instead.
-    func reasoning(model: String? = nil, provider: String? = nil) async throws -> ReasoningStatusResponse {
-        try await send(endpoint: .reasoning(model: model, provider: provider), method: "GET")
+    /// model-accurate (mirrors the upstream WebUI composer chip, issue #18), and
+    /// passing `sessionID` scopes the read to that session's retained effort so
+    /// opening a chat never reflects another session's override. With no params the
+    /// server resolves the config default model instead.
+    func reasoning(model: String? = nil, provider: String? = nil, sessionID: String? = nil) async throws -> ReasoningStatusResponse {
+        try await send(endpoint: .reasoning(model: model, provider: provider, sessionID: sessionID), method: "GET")
     }
 
-    func saveReasoningEffort(_ effort: String) async throws -> ReasoningStatusResponse {
+    func saveReasoningEffort(_ effort: String, sessionID: String? = nil) async throws -> ReasoningStatusResponse {
         try await send(
             endpoint: .reasoning(),
             method: "POST",
-            body: ReasoningEffortRequest(effort: effort)
+            body: ReasoningEffortRequest(effort: effort, sessionId: sessionID)
         )
     }
 
-    func saveReasoningDisplay(_ display: String) async throws -> ReasoningStatusResponse {
+    func saveReasoningDisplay(_ display: String, sessionID: String? = nil) async throws -> ReasoningStatusResponse {
         try await send(
             endpoint: .reasoning(),
             method: "POST",
-            body: ReasoningDisplayRequest(display: display)
+            body: ReasoningDisplayRequest(display: display, sessionId: sessionID)
         )
     }
 
@@ -171,10 +173,12 @@ private struct DefaultModelRequest: Encodable {
 
 private struct ReasoningEffortRequest: Encodable {
     let effort: String
+    let sessionId: String?
 }
 
 private struct ReasoningDisplayRequest: Encodable {
     let display: String
+    let sessionId: String?
 }
 
 private struct PersonalitySetRequest: Encodable {
