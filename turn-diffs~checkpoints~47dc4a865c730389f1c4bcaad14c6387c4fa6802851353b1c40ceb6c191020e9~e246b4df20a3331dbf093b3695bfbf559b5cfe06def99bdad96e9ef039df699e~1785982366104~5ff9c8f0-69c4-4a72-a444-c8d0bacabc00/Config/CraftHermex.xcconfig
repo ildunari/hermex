@@ -1,0 +1,16 @@
+// Personal-fork TestFlight build settings for the Craft-Hermex app
+// (com.ildunari.crafthermex) under Kosta's team SV9Z2RG2A6.
+//
+// Use with:
+// xcodebuild ... -xcconfig Config/CraftHermex.xcconfig CURRENT_PROJECT_VERSION=<unique-build-number>
+//
+// This never touches the upstream com.uzairansar.hermesmobile identity.
+
+DEVELOPMENT_TEAM = SV9Z2RG2A6
+APP_BUNDLE_IDENTIFIER = com.ildunari.crafthermex
+APP_GROUP_IDENTIFIER = group.com.ildunari.crafthermex
+APP_DISPLAY_NAME = Craft-Hermex
+APP_URL_SCHEME_SUFFIX = -craft-hermex
+
+// Signing style and per-target profile selection stay in the Xcode target
+// settings. A global profile here leaks into package resources and extensions.
