@@ -1,0 +1,89 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+.d{padding:14px 15px 13px;margin-bottom:11px}
+.dtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.since{font-size:12px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+.line{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:14px;font-weight:600;color:var(--ink2)}
+.ic{width:19px;height:19px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;flex:none;color:#fff}
+.ic.f{background:var(--blue)}.ic.t{background:var(--green)}.ic.m{background:#7A5AF8}.ic.x{background:var(--red)}
+.files{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{font:600 11.5px/1 "SF Mono",ui-monospace,monospace;background:#F4F1EA;border:1px solid var(--line);
+      border-radius:7px;padding:5px 7px;color:#4A4640}
+.bar{height:5px;border-radius:3px;background:var(--line2);overflow:hidden;margin-top:11px;display:flex}
+.bar i{display:block;height:100%}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.cost{font-size:12.5px;font-weight:750;color:var(--dim);font-variant-numeric:tabular-nums}
+.unread{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1">Since you left</div>
+   <div class="sub">Last opened <b>7h ago</b> · 4 sessions advanced · $2.41 spent</div>
+ </div>
+ <div class="scroll">
+
+  <div class="card d">
+    <div class="dtop">
+      <div style="display:flex;align-items:center;gap:8px"><span class="unread"></span><span class="ttl">Fix streaming reconnect</span></div>
+      <span class="since">2h ago</span>
+    </div>
+    <div class="meta" style="margin-top:5px">hermex <i class="dot"></i> claude-opus-5</div>
+    <div class="line"><span class="ic f">F</span> Edited 6 files, +212 −77</div>
+    <div class="line"><span class="ic t">✓</span> 48 tests passing, 0 failing</div>
+    <div class="files">
+      <span class="chip">StreamController.swift</span><span class="chip">RetryPolicy.swift</span><span class="chip">+4</span>
+    </div>
+    <div class="bar"><i style="width:64%;background:var(--blue)"></i><i style="width:12%;background:#BBD0F5"></i></div>
+    <div class="foot"><span class="cost">76% context</span><span class="cost">$1.12</span></div>
+  </div>
+
+  <div class="card d">
+    <div class="dtop">
+      <div style="display:flex;align-items:center;gap:8px"><span class="unread"></span><span class="ttl">Migrate settings store</span></div>
+      <span class="since">4h ago</span>
+    </div>
+    <div class="meta" style="margin-top:5px">craft-hermes <i class="dot"></i> gpt-5.6-sol</div>
+    <div class="line"><span class="ic x">!</span> Stopped — asked a question, 4h idle</div>
+    <div class="line"><span class="ic m">M</span> 12 new messages</div>
+    <div class="bar"><i style="width:38%;background:var(--blue)"></i></div>
+    <div class="foot"><span class="cost">38% context</span><span class="cost">$0.44</span></div>
+  </div>
+
+  <div class="card d">
+    <div class="dtop">
+      <div style="display:flex;align-items:center;gap:8px"><span class="unread" style="background:transparent"></span><span class="ttl">Nightly skill audit</span></div>
+      <span class="since">6h ago</span>
+    </div>
+    <div class="meta" style="margin-top:5px">.hermes <i class="dot"></i> grok-4.6</div>
+    <div class="line"><span class="ic t">✓</span> Finished clean, 3 skills patched</div>
+    <div class="files"><span class="chip">hermes-cron-offload</span><span class="chip">+2</span></div>
+    <div class="bar"><i style="width:22%;background:var(--blue)"></i></div>
+    <div class="foot"><span class="cost">22% context</span><span class="cost">$0.85</span></div>
+  </div>
+
+  <div class="card d">
+    <div class="dtop">
+      <div style="display:flex;align-items:center;gap:8px"><span class="unread" style="background:transparent"></span><span class="ttl">Cron job triage</span></div>
+      <span class="since">6h ago</span>
+    </div>
+    <div class="meta" style="margin-top:5px">.hermes <i class="dot"></i> sol</div>
+    <div class="line"><span class="ic t">✓</span> 4 jobs rescheduled, 1 disabled</div>
+    <div class="bar"><i style="width:15%;background:var(--blue)"></i></div>
+    <div class="foot"><span class="cost">15% context</span><span class="cost">$0.00</span></div>
+  </div>
+
+  <div class="sect"><span class="t">No change</span><span class="l"></span></div>
+  <div class="card" style="padding:14px 15px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="ttl" style="font-size:15px">7 quiet sessions</span>
+      <span class="hint">View ›</span>
+    </div>
+    <div class="meta" style="margin-top:5px">No new messages, files, or spend since you last opened them</div>
+  </div>
+ </div>
+ <div class="fabbar"></div>
+ <div class="fab">＋ Chat</div>
+ <div class="home"></div>
+</div>

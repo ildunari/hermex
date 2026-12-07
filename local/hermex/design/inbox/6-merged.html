@@ -1,0 +1,208 @@
+<!doctype html><meta charset="utf-8"><title>6 Merged</title>
+<link rel="stylesheet" href="_op.css">
+<link rel="stylesheet" href="_icons.css">
+<style>
+.m .ic.sm{width:10.5px;height:10.5px}
+.m{gap:3px}
+/* 6 - MERGED. Ledger's three-line row (title / state / metrics) with
+      Column's fixed right gutter, plus an icon layer so each signal is
+      recognizable before it is read. */
+.row{padding:9px 20px 10px 22px}
+.rt{display:flex;align-items:center;gap:8px}
+.rs{margin-top:3px;margin-left:27px}
+.rm{margin-top:5px;margin-left:27px;display:grid;
+    grid-template-columns:1fr 50px 44px 28px 28px;
+    column-gap:7px;align-items:center}
+.rm .lead{display:flex;align-items:center;gap:9px;min-width:0}
+.rm .cell{justify-self:end}
+.ghd{display:grid;grid-template-columns:1fr 50px 44px 28px 28px;column-gap:7px;
+     padding:0 20px 5px 49px;font-size:9px;font-weight:750;
+     color:var(--faint);letter-spacing:.07em}
+.ghd span{justify-self:end}
+.ghd .l{justify-self:start}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="i-pen"><path d="M11.5 2.5a1.6 1.6 0 0 1 0 2.3L5 11.3l-3 .7.7-3 6.5-6.5a1.6 1.6 0 0 1 2.3 0Z"/></g>
+ <g id="i-eye"><path d="M1 7s2.3-4 6-4 6 4 6 4-2.3 4-6 4-6-4-6-4Z"/><circle cx="7" cy="7" r="1.7"/></g>
+ <g id="i-fork"><circle cx="3.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="7" cy="11.5" r="1.5"/><path d="M3.5 4.5v1.2a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V4.5"/><path d="M7 7.7v2.3"/></g>
+ <g id="i-warn"><path d="M7 2.2 12.6 11H1.4L7 2.2Z"/><path d="M7 6v2.2"/><circle cx="7" cy="9.7" r=".55" fill="currentColor" stroke="none"/></g>
+ <g id="i-ask"><path d="M12.2 8.4a1.6 1.6 0 0 1-1.6 1.6H4.9L2 12.3V3.3a1.6 1.6 0 0 1 1.6-1.6h7a1.6 1.6 0 0 1 1.6 1.6Z"/><path d="M5.9 5.1a1.3 1.3 0 0 1 2.5.4c0 .9-1.3 1.3-1.3 1.3"/></g>
+ <g id="i-check"><path d="M2.3 7.4 5.4 10.4l6.3-6.6"/></g>
+ <g id="i-moon"><path d="M11.6 8.4A5 5 0 0 1 5.1 2.1a5.2 5.2 0 1 0 6.5 6.3Z"/></g>
+ <g id="i-up"><path d="M7 11V3.4"/><path d="M3.9 6.3 7 3.1l3.1 3.2"/></g>
+ <g id="i-dn"><path d="M7 3v7.6"/><path d="M10.1 7.7 7 10.9 3.9 7.7"/></g>
+ <g id="i-tool"><path d="M8.9 2.4a2.8 2.8 0 0 0 3.5 3.6l-6 6a1.5 1.5 0 0 1-2.2-2.1l6-6Z"/><path d="M4.4 2.3 2.2 4.5l1.7 1.7 2.2-2.2Z"/></g>
+ <g id="i-agent"><path d="M7 1.6 12 4.3v5.4L7 12.4 2 9.7V4.3Z"/></g>
+ <g id="i-repo"><path d="M2.6 3.1A1.4 1.4 0 0 1 4 1.7h7.4v8.6H4a1.4 1.4 0 0 0-1.4 1.4Z"/><path d="M2.6 11.7A1.4 1.4 0 0 1 4 10.3h7.4v2H4a1.4 1.4 0 0 1-1.4-1.4Z"/></g>
+ <g id="i-cpu"><rect x="3.2" y="3.2" width="7.6" height="7.6" rx="1.4"/><path d="M5.8 1.6v1.6M8.2 1.6v1.6M5.8 10.8v1.6M8.2 10.8v1.6M1.6 5.8h1.6M1.6 8.2h1.6M10.8 5.8h1.6M10.8 8.2h1.6"/></g>
+</defs></svg>
+
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+
+ <div class="hdr">
+   <div class="h1">Sessions</div>
+   <div class="sum">
+     <span style="display:inline-flex;align-items:center;gap:5px"><i class="beat"></i><b class="v">3</b> running</span>
+     <span style="display:inline-flex;align-items:center;gap:4px;color:var(--sub)">
+       <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg><b style="color:var(--sub)">8</b> out</span>
+     <span class="mono" style="display:inline-flex;align-items:center;gap:4px">
+       <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b class="v">61M</b></span>
+   </div>
+ </div>
+
+ <div class="seg">
+   <button class="on">All</button><button>Running</button><button>Needs input</button><button>Recent</button>
+ </div>
+
+ <div class="scroll">
+
+  <div class="sec"><span class="l">Running</span><span class="c mono">3</span></div>
+  <div class="ghd"><span class="l">WORKSPACE</span><span>IN</span><span>OUT</span><span>SUB</span><span>CTX</span></div>
+
+  <a class="row live"><span class="mk run"></span>
+    <div class="rt">
+      <span class="act run"><svg class="ic" viewBox="0 0 14 14"><use href="#i-pen"/></svg></span>
+      <span class="title">Fix streaming reconnect</span><span class="when mono">now</span>
+    </div>
+    <div class="rs"><span class="on">Editing</span> StreamController.swift</div>
+    <div class="rm mono">
+      <span class="lead">
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-repo"/></svg><span class="t">hermex</span></span>
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-cpu"/></svg><span class="t">opus-5</span></span>
+      </span>
+      <span class="cell m up"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b>1.2M</b></span>
+      <span class="cell m dn"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-dn"/></svg><b>340K</b></span>
+      <span class="cell m sub"><span class="stack">
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg>
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg>
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg></span><b>3</b></span>
+      <span class="cell m"><span class="ring hot" style="--p:274deg"></span><b>76</b></span>
+    </div>
+  </a>
+
+  <a class="row live"><span class="mk run"></span>
+    <div class="rt">
+      <span class="act run"><svg class="ic" viewBox="0 0 14 14"><use href="#i-eye"/></svg></span>
+      <span class="title">Inbox card redesign</span><span class="when mono">now</span>
+    </div>
+    <div class="rs"><span class="on">Reading</span> SessionRowView.swift</div>
+    <div class="rm mono">
+      <span class="lead">
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-repo"/></svg><span class="t">hermex</span></span>
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-cpu"/></svg><span class="t">opus-5</span></span>
+      </span>
+      <span class="cell m up"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b>410K</b></span>
+      <span class="cell m dn"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-dn"/></svg><b>77K</b></span>
+      <span class="cell m"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-tool"/></svg><b>12</b></span>
+      <span class="cell m"><span class="ring ok" style="--p:158deg"></span><b>44</b></span>
+    </div>
+  </a>
+
+  <a class="row live"><span class="mk run"></span>
+    <div class="rt">
+      <span class="act run"><svg class="ic" viewBox="0 0 14 14"><use href="#i-fork"/></svg></span>
+      <span class="title">Skill catalog merge</span><span class="when mono">now</span>
+    </div>
+    <div class="rs"><span class="on">Running</span> 4 subagents in parallel</div>
+    <div class="rm mono">
+      <span class="lead">
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-repo"/></svg><span class="t">agent-skills</span></span>
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-cpu"/></svg><span class="t">grok-4.6</span></span>
+      </span>
+      <span class="cell m up"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b>780K</b></span>
+      <span class="cell m dn"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-dn"/></svg><b>150K</b></span>
+      <span class="cell m sub"><span class="stack">
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg>
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg>
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg></span><b>4</b></span>
+      <span class="cell m"><span class="ring ok" style="--p:68deg"></span><b>19</b></span>
+    </div>
+  </a>
+
+  <div class="sec"><span class="l">Stopped</span><span class="c mono">1</span></div>
+
+  <a class="row stall"><span class="mk err"></span>
+    <div class="rt">
+      <span class="act err"><svg class="ic" viewBox="0 0 14 14"><use href="#i-warn"/></svg></span>
+      <span class="title">Migrate settings store</span><span class="when mono">14m</span>
+    </div>
+    <div class="rs"><span class="er">Tool error</span> in write_file, stopped</div>
+    <div class="rm mono">
+      <span class="lead">
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-repo"/></svg><span class="t">craft-hermes</span></span>
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-cpu"/></svg><span class="t">sol</span></span>
+      </span>
+      <span class="cell m up"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b>820K</b></span>
+      <span class="cell m dn"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-dn"/></svg><b>96K</b></span>
+      <span class="cell m"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-tool"/></svg><b>18</b></span>
+      <span class="cell m"><span class="ring ok" style="--p:137deg"></span><b>38</b></span>
+    </div>
+  </a>
+
+  <div class="sec"><span class="l">Waiting on you</span><span class="c mono">1</span></div>
+
+  <a class="row stall"><span class="mk blk"></span>
+    <div class="rt">
+      <span class="act blk"><svg class="ic" viewBox="0 0 14 14"><use href="#i-ask"/></svg></span>
+      <span class="title">Cron job triage</span><span class="when mono">4h</span>
+    </div>
+    <div class="rs"><span class="wa">Asked a question</span> about retry policy</div>
+    <div class="rm mono">
+      <span class="lead">
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-repo"/></svg><span class="t">.hermes</span></span>
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-cpu"/></svg><span class="t">sol</span></span>
+      </span>
+      <span class="cell m up"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b>55M</b></span>
+      <span class="cell m dn"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-dn"/></svg><b>4.2M</b></span>
+      <span class="cell m"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-tool"/></svg><b>903</b></span>
+      <span class="cell m crit"><span class="ring crit" style="--p:328deg"></span><b>91</b></span>
+    </div>
+  </a>
+
+  <div class="sec"><span class="l">Earlier</span><span class="c mono">12</span></div>
+
+  <a class="row"><span class="mk done"></span>
+    <div class="rt">
+      <span class="act done"><svg class="ic" viewBox="0 0 14 14"><use href="#i-check"/></svg></span>
+      <span class="title">Nightly skill audit</span><span class="when mono">2h</span>
+    </div>
+    <div class="rs">Finished clean, 5 subagents returned</div>
+    <div class="rm mono">
+      <span class="lead">
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-repo"/></svg><span class="t">.hermes</span></span>
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-cpu"/></svg><span class="t">grok-4.6</span></span>
+      </span>
+      <span class="cell m up"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b>5.4M</b></span>
+      <span class="cell m dn"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-dn"/></svg><b>1.1M</b></span>
+      <span class="cell m sub"><span class="stack">
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg>
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg>
+        <svg class="ic sm" viewBox="0 0 14 14"><use href="#i-agent"/></svg></span><b>5</b></span>
+      <span class="cell m"><span class="ring ok" style="--p:79deg"></span><b>22</b></span>
+    </div>
+  </a>
+
+  <a class="row">
+    <div class="rt">
+      <span class="act"><svg class="ic" viewBox="0 0 14 14"><use href="#i-moon"/></svg></span>
+      <span class="title">Token counter drift</span><span class="when mono">3d</span>
+    </div>
+    <div class="rs">Idle since last reply</div>
+    <div class="rm mono">
+      <span class="lead">
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-repo"/></svg><span class="t">hermex</span></span>
+        <span class="idc"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-cpu"/></svg><span class="t">deepseek-v4</span></span>
+      </span>
+      <span class="cell m up"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-up"/></svg><b>120K</b></span>
+      <span class="cell m dn"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-dn"/></svg><b>31K</b></span>
+      <span class="cell m"><svg class="ic sm" viewBox="0 0 14 14"><use href="#i-tool"/></svg><b>9</b></span>
+      <span class="cell m"><span class="ring ok" style="--p:43deg"></span><b>12</b></span>
+    </div>
+  </a>
+
+ </div>
+ <div class="safe"></div>
+ <div class="home"></div>
+</div>

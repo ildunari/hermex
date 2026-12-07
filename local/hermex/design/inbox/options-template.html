@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+/* ===========================================================
+   HERMEX INBOX - native correction
+   Palette taken from HermesMobile/Config/ChatPalette.swift (warm, light)
+   Structure taken from the real session list: borderless, cardless,
+   whitespace-separated, 24pt inset, leading gutter for state.
+   =========================================================== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+:root{
+  --canvas:#F7F4EE;      /* ChatPalette.chatBackground warm light */
+  --surface:#EFEBE2;     /* ChatPalette.surface */
+  --inset:#E6E1D6;       /* ChatPalette.surfaceInset */
+  --ink:#1B1A18;         /* textPrimary */
+  --ink-2:#85847E;       /* textPrimary @ 55% */
+  --ink-3:#B0AEA7;       /* textPrimary @ 35% */
+  --warm:#9A6A43;        /* ChatPaletteAccent.selection light */
+  --live:#2DCC5A;
+  --live-wash:#E3F3E1;
+  --blue:#0A8FF5;
+  --amber:#C98F1B;       /* ember amber, light variant */
+  --clay:#B14A38;        /* ember soft red, light variant */
+  --orange:#FF6500;
+  --inset-x:24px;
+  --gutter:43px;         /* text start on state rows, measured from app */
+}
+html,body{width:430px;height:953px}
+body{
+  background:var(--canvas); color:var(--ink);
+  font:400 13px/1.35 -apple-system,"SF Pro Text","Helvetica Neue",sans-serif;
+  overflow:hidden; position:relative;
+}
+
+/* ---------- status bar ---------- */
+.status{display:flex;justify-content:space-between;align-items:center;
+  padding:14px var(--inset-x) 0;font:600 15px/1 -apple-system,sans-serif;letter-spacing:.2px}
+.status .r{display:flex;align-items:center;gap:5px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:11px}
+.bars i{width:3px;background:var(--ink);border-radius:1px}
+.bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:6px}
+.bars i:nth-child(3){height:8.5px}.bars i:nth-child(4){height:11px}
+.batt{width:25px;height:12px;border:1.4px solid var(--ink);border-radius:3.5px;position:relative;padding:1.6px}
+.batt::after{content:"";position:absolute;right:-3.4px;top:3.6px;width:2px;height:4px;
+  background:var(--ink);opacity:.45;border-radius:0 1px 1px 0}
+.batt b{display:block;height:100%;width:66%;background:var(--ink);border-radius:1.6px}
+
+/* ---------- header ---------- */
+header{padding:20px var(--inset-x) 0;display:flex;align-items:flex-start;justify-content:space-between}
+h1{font:700 22px/1.1 -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.4px}
+.hsub{margin-top:5px;font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:7px}
+.hsub .dot{width:6px;height:6px;border-radius:50%;background:var(--live)}
+.tools{display:flex;gap:22px;padding-top:5px}
+.tools svg{width:21px;height:21px;stroke:var(--blue);fill:none;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools .on svg{fill:var(--blue);fill-opacity:.16}
+
+/* ---------- quiet segmented scope ---------- */
+.scope{display:flex;gap:20px;padding:16px var(--inset-x) 0;font-size:13.5px;color:var(--ink-2)}
+.scope span{padding-bottom:6px;position:relative;font-weight:500}
+.scope .sel{color:var(--ink);font-weight:600}
+.scope .sel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:var(--warm);border-radius:1px}
+
+/* ---------- section label: quiet, sentence case, no rule ---------- */
+.sec{padding:22px var(--inset-x) 0;display:flex;align-items:baseline;gap:8px}
+.sec b{font:600 12.5px/1 -apple-system,sans-serif;color:var(--ink-2);letter-spacing:.1px}
+.sec i{font-style:normal;font-size:12px;color:var(--ink-3)}
+
+/* ---------- row ---------- */
+.row{padding:13px var(--inset-x) 0;display:grid;
+  grid-template-columns:var(--mark,19px) 1fr;column-gap:12px}
+.row.plain{grid-template-columns:1fr}
+
+/* profile mark: the leading identity. state rides on it. */
+.mark{width:19px;height:19px;border-radius:50%;position:relative;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  font:600 10.5px/1 -apple-system,sans-serif;letter-spacing:.2px;
+  background:var(--inset);color:var(--ink-2)}
+.mark.g{background:#E7DECF;color:#7A5B34}
+.mark.c{background:#DCE3E8;color:#4A6070}
+.mark.d{background:#E4DEE6;color:#65566F}
+/* state pip attached to the mark, replaces the tall rails */
+.mark::after{content:"";position:absolute;right:-1px;bottom:-1px;
+  width:7px;height:7px;border-radius:50%;border:1.8px solid var(--canvas)}
+.mark.run::after{background:var(--live)}
+.mark.err::after{background:var(--clay)}
+.mark.ask::after{background:var(--amber)}
+.mark.idle::after{display:none}
+
+.l1{display:flex;align-items:baseline;gap:8px}
+.l1 .who{font:600 12px/1 -apple-system,sans-serif;color:var(--ink-2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l1 .when{margin-left:auto;font-size:12px;color:var(--ink-3);flex:none}
+.ttl{margin-top:7px;font:590 17px/1.24 -apple-system,"SF Pro Text",sans-serif;
+  color:var(--ink);letter-spacing:-.2px}
+.ttl .pin{display:inline-block;vertical-align:1px;margin-left:5px}
+.ttl .pin svg{width:11px;height:11px;fill:var(--blue)}
+
+/* metric line: spans the full row width, evenly spaced, never clumped */
+.met{margin-top:7px;display:flex;align-items:center;flex-wrap:nowrap;
+  font-size:12.5px;color:var(--ink-3)}
+.met .model{color:var(--ink-2);font-weight:500;flex:none}
+.met .sep{margin:0 8px;color:var(--ink-3);opacity:.65;flex:none}
+.met .m{display:inline-flex;align-items:center;gap:4px;flex:none}
+.met .m + .m{margin-left:13px}
+.met svg{width:12px;height:12px;stroke:currentColor;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.met .num{font-variant-numeric:tabular-nums}
+.met .hot{color:var(--clay)}
+.met .warn{color:var(--amber)}
+
+/* live pill, exactly as the app already draws it */
+.pill{display:inline-flex;align-items:center;height:17px;padding:0 7px;border-radius:8.5px;
+  background:var(--live-wash);color:#1F9E45;font:500 11px/1 -apple-system,sans-serif;
+  flex:none;margin-right:11px}
+.pill.q{background:#F6EEDA;color:#8A6410}
+.pill.e{background:#F6E4E0;color:#9A3A2A}
+
+/* ---------- floating chat ---------- */
+.fab{position:absolute;right:23px;bottom:34px;height:59px;padding:0 26px;border-radius:30px;
+  background:var(--orange);color:#fff;display:flex;align-items:center;gap:13px;
+  font:600 18px/1 -apple-system,sans-serif;box-shadow:0 10px 26px rgba(90,60,20,.28)}
+.fab svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.fade{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none;
+  background:linear-gradient(to top,var(--canvas) 22%,rgba(247,244,238,0))}
+
+/* ===========================================================
+   Four stronger directions. Shared content remains identical so
+   only the information presentation changes.
+   =========================================================== */
+
+/* 2. EMBER EDITORIAL: strongest warm identity, typographic state */
+body.v2{--canvas:#F5EDDF;--surface:#E9DDCA;--inset:#DFCEB7;--ink:#201B17;
+  --ink-2:#765F4C;--ink-3:#A18B78;--warm:#B45B31;--live:#1EAD56;
+  --live-wash:#D9EEDB;--amber:#B97800;--clay:#B44332;background:var(--canvas)}
+body.v2 h1{font-family:Georgia,"New York",serif;font-weight:700;font-size:24px;letter-spacing:-.5px}
+body.v2 .hsub{color:#765F4C}
+body.v2 .scope{gap:10px;background:var(--surface);margin:15px 18px 0;padding:5px;border-radius:12px}
+body.v2 .scope span{flex:1;text-align:center;padding:7px 4px;border-radius:8px}
+body.v2 .scope .sel{background:var(--canvas);box-shadow:0 1px 5px rgba(71,44,23,.12)}
+body.v2 .scope .sel::after{display:none}
+body.v2 .sec{padding-top:20px}
+body.v2 .sec b{font-size:13.5px;font-weight:700;color:#765F4C}
+body.v2 .mark{border-radius:5px;width:21px;height:21px;background:var(--inset);color:#6E4C31}
+body.v2 .ttl{font-family:Georgia,"New York",serif;font-size:17px;font-weight:700;letter-spacing:-.15px}
+body.v2 .row{padding-top:15px}
+body.v2 .met{color:#8C725D}
+body.v2 .met svg{color:var(--warm);stroke-width:2}
+body.v2 .pill{font-weight:650;background:#D3E9D5;color:#167C3B}
+body.v2 .pill.q{background:#F1DCB2;color:#895900}
+body.v2 .pill.e{background:#EFD2CB;color:#9B3325}
+body.v2 .fab{background:var(--warm)}
+
+/* 3. SIGNAL BANDS: full-width state fields, richer state hierarchy */
+body.v3{--canvas:#F7F2E8;--surface:#ECE3D4;--inset:#DDD1BF;--ink:#191A18;
+  --ink-2:#68675F;--ink-3:#9C998F;--warm:#8D623E;--live:#17A955;
+  --live-wash:#DBF0DE;--amber:#C18300;--clay:#C04432}
+body.v3 .scope{gap:24px}
+body.v3 .row{position:relative;margin-top:7px;padding:12px 24px 11px;
+  grid-template-columns:20px 1fr;background:transparent}
+body.v3 .row::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;
+  z-index:-1;background:linear-gradient(90deg,rgba(31,173,86,.105),rgba(31,173,86,.025) 66%,transparent)}
+body.v3 .row:has(.mark.ask)::before{background:linear-gradient(90deg,rgba(193,131,0,.15),rgba(193,131,0,.035) 66%,transparent)}
+body.v3 .row:has(.mark.err)::before{background:linear-gradient(90deg,rgba(192,68,50,.14),rgba(192,68,50,.03) 66%,transparent)}
+body.v3 .row:has(.mark.idle)::before{background:linear-gradient(90deg,rgba(141,98,62,.055),rgba(141,98,62,.012) 66%,transparent)}
+body.v3 .mark{width:20px;height:20px;background:transparent;border:1.5px solid currentColor;font-weight:700}
+body.v3 .mark.g{color:#825B36}.v3 .mark.c{color:#486A76}.v3 .mark.d{color:#69577A}
+body.v3 .ttl{font-size:17.5px;font-weight:650}
+body.v3 .met{font-size:12.5px;color:#79766C}
+body.v3 .pill{background:transparent;padding:0;color:#198546;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+body.v3 .pill.q{color:#996600}.v3 .pill.e{color:#A43E2E}
+body.v3 .sec{padding-top:18px}
+body.v3 .sec b{font-size:13.5px;color:#585750}
+body.v3 .fab{background:#E75D16}
+
+/* 4. ICON FIELD: the visual option, icons carry the telemetry */
+body.v4{--canvas:#F5F1E8;--surface:#ECE5D9;--inset:#E1D7C8;--ink:#171817;
+  --ink-2:#66655F;--ink-3:#99968E;--warm:#98633C;--live:#21B45B;
+  --live-wash:#DAEFDE;--amber:#C48B16;--clay:#B84A38}
+body.v4 header{padding-top:18px}
+body.v4 .hsub{font-weight:550;color:#666158}
+body.v4 .scope{gap:8px;margin:15px 24px 0;padding:3px;background:var(--inset);border-radius:9px}
+body.v4 .scope span{flex:1;text-align:center;padding:6px 2px;border-radius:6px;font-size:12.5px}
+body.v4 .scope .sel{background:var(--canvas);box-shadow:0 1px 4px rgba(50,35,20,.14)}
+body.v4 .scope .sel::after{display:none}
+body.v4 .row{grid-template-columns:29px 1fr;column-gap:11px;padding-top:14px}
+body.v4 .mark{width:29px;height:29px;font-size:12px;border:1px solid rgba(80,60,40,.1);box-shadow:0 2px 6px rgba(60,42,24,.09)}
+body.v4 .mark::after{width:8px;height:8px}
+body.v4 .ttl{margin-top:4px;font-size:17px;font-weight:640}
+body.v4 .l1 .who{font-size:12px;letter-spacing:.05px;color:#77736A}
+body.v4 .met{gap:0;margin-top:7px}
+body.v4 .met .m{width:34px;height:25px;border-radius:12.5px;justify-content:center;gap:3px;background:var(--surface);color:#6D685F}
+body.v4 .met .m + .m{margin-left:5px}
+body.v4 .met svg{width:11px;height:11px;color:var(--warm)}
+body.v4 .met .num{font-size:11px;font-weight:600}
+body.v4 .met .model{font-weight:650;color:#57544E}
+body.v4 .pill{margin-right:8px;font-weight:650}
+body.v4 .met .warn{background:#F2E5C6;color:#9A6900}
+body.v4 .sec{padding-top:20px}
+body.v4 .fab{background:#F06122}
+
+/* 5. NIGHT EMBER: current app dark palette, not pure-black dashboard */
+body.v5{--canvas:#181715;--surface:#232220;--inset:#2C2A27;--ink:#F4EFE6;
+  --ink-2:#AAA49A;--ink-3:#77736D;--warm:#D2A47B;--live:#36D66B;
+  --live-wash:#183D26;--amber:#E2A82C;--clay:#E06351;--orange:#FF6500;
+  background:var(--canvas)}
+body.v5 .status{color:var(--ink)}
+body.v5 .scope{gap:9px;margin:15px 18px 0;padding:4px;background:var(--surface);border-radius:11px}
+body.v5 .scope span{flex:1;text-align:center;padding:7px 2px;border-radius:8px}
+body.v5 .scope .sel{background:#383531;color:#FFF7EB}
+body.v5 .scope .sel::after{display:none}
+body.v5 .sec b{font-size:13px;color:#BDB6AA}
+body.v5 .sec i{color:#716D66}
+body.v5 .mark{background:#302E2B;border:1px solid #47433E;color:#D4C9BA}
+body.v5 .mark.g{background:#3B3025;color:#E0B47C}.v5 .mark.c{background:#25333A;color:#91C1D2}.v5 .mark.d{background:#342B3A;color:#C2A5D0}
+body.v5 .mark::after{border-color:var(--canvas)}
+body.v5 .ttl{font-size:17.5px;font-weight:620;color:#F7F0E7}
+body.v5 .met{color:#8F8980}.v5 .met .model{color:#C0B8AC}
+body.v5 .met svg{color:#B59170}
+body.v5 .pill{background:#1D462A;color:#63E586;font-weight:700}
+body.v5 .pill.q{background:#4A381A;color:#F1C45F}
+body.v5 .pill.e{background:#49261F;color:#F28B78}
+body.v5 .fade{background:linear-gradient(to top,var(--canvas) 22%,rgba(24,23,21,0))}
+body.v5 .fab{box-shadow:0 10px 26px rgba(0,0,0,.4)}
+
+</style>
+<script>document.addEventListener('DOMContentLoaded',()=>{const v=new URLSearchParams(location.search).get('v')||'2';document.body.classList.add('v'+v)})</script>
+</head><body>
+
+<div class="status"><span>9:41</span>
+  <span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span>
+  <span class="batt"><b></b></span></span></div>
+
+<header>
+  <div>
+    <h1>Sessions</h1>
+    <div class="hsub"><span class="dot"></span>3 running<span style="color:var(--ink-3)">·</span>8 agents out<span style="color:var(--ink-3)">·</span>61M today</div>
+  </div>
+  <div class="tools">
+    <span class="on"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.4 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.4-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.8 1.1z"/></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg></span>
+  </div>
+</header>
+
+<div class="scope"><span class="sel">All</span><span>Running</span><span>Waiting</span><span>Recent</span></div>
+
+<div class="sec"><b>Running</b><i>3</i></div>
+
+<div class="row">
+  <div class="mark c run">C</div>
+  <div>
+    <div class="l1"><span class="who">hermex</span><span class="when">now</span></div>
+    <div class="ttl">Fix streaming reconnect</div>
+    <div class="met">
+      <span class="pill">Live</span>
+      <span class="model">opus-5</span><span class="sep">·</span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/></svg><span class="num">1.2M</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 5v14M12 19l-5-5M12 19l5-5"/></svg><span class="num">340K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M15 12l-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 11.4 22 7l-5-5-4.4 4.4"/><path d="m9.5 6.5 8 8"/></svg><span class="num">47</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/></svg><span class="num">3</span></span>
+      <span class="m warn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/></svg><span class="num">76%</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="mark g run">G</div>
+  <div>
+    <div class="l1"><span class="who">hermex</span><span class="when">now</span></div>
+    <div class="ttl">Inbox card redesign</div>
+    <div class="met">
+      <span class="pill">Live</span>
+      <span class="model">opus-5</span><span class="sep">·</span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/></svg><span class="num">410K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 5v14M12 19l-5-5M12 19l5-5"/></svg><span class="num">77K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M15 12l-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 11.4 22 7l-5-5-4.4 4.4"/><path d="m9.5 6.5 8 8"/></svg><span class="num">12</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/></svg><span class="num">44%</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="mark d run">D</div>
+  <div>
+    <div class="l1"><span class="who">agent-skills</span><span class="when">now</span></div>
+    <div class="ttl">Skill catalog merge</div>
+    <div class="met">
+      <span class="pill">Live</span>
+      <span class="model">grok-4.6</span><span class="sep">·</span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/></svg><span class="num">780K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 5v14M12 19l-5-5M12 19l5-5"/></svg><span class="num">150K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M15 12l-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 11.4 22 7l-5-5-4.4 4.4"/><path d="m9.5 6.5 8 8"/></svg><span class="num">88</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/></svg><span class="num">4</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/></svg><span class="num">19%</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="sec"><b>Waiting on you</b><i>1</i></div>
+
+<div class="row">
+  <div class="mark g ask">G</div>
+  <div>
+    <div class="l1"><span class="who">craft-hermes</span><span class="when">3m</span></div>
+    <div class="ttl">Gateway conversion review</div>
+    <div class="met">
+      <span class="pill q">Approve 2</span>
+      <span class="model">sol</span><span class="sep">·</span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/></svg><span class="num">2.4M</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M15 12l-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 11.4 22 7l-5-5-4.4 4.4"/><path d="m9.5 6.5 8 8"/></svg><span class="num">61</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/></svg><span class="num">52%</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="sec"><b>Stopped</b><i>1</i></div>
+
+<div class="row">
+  <div class="mark c err">C</div>
+  <div>
+    <div class="l1"><span class="who">craft-hermes</span><span class="when">14m</span></div>
+    <div class="ttl">Migrate settings store</div>
+    <div class="met">
+      <span class="pill e">Tool error</span>
+      <span class="model">sol</span><span class="sep">·</span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/></svg><span class="num">820K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M15 12l-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 11.4 22 7l-5-5-4.4 4.4"/><path d="m9.5 6.5 8 8"/></svg><span class="num">18</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/></svg><span class="num">38%</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="sec"><b>Earlier</b><i>2</i></div>
+
+<div class="row">
+  <div class="mark g idle">G</div>
+  <div>
+    <div class="l1"><span class="who">Kosta</span><span class="when">2w</span></div>
+    <div class="ttl">Nylon Vacuum Filtration Time Estimate<span class="pin"><svg viewBox="0 0 24 24"><path d="M12 17v5M9 2h6l-1 6 4 4v2H6v-2l4-4-1-6z"/></svg></span></div>
+    <div class="met">
+      <span class="model">grok-4.5</span><span class="sep">·</span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/></svg><span class="num">184K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M15 12l-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 11.4 22 7l-5-5-4.4 4.4"/><path d="m9.5 6.5 8 8"/></svg><span class="num">9</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/></svg><span class="num">12%</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="mark d idle">D</div>
+  <div>
+    <div class="l1"><span class="who">.hermes</span><span class="when">6h</span></div>
+    <div class="ttl">Archiving Preview to Reduce Update Churn</div>
+    <div class="met">
+      <span class="model">sol</span><span class="sep">·</span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/></svg><span class="num">841K</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><path d="M15 12l-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 11.4 22 7l-5-5-4.4 4.4"/><path d="m9.5 6.5 8 8"/></svg><span class="num">31</span></span>
+      <span class="m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/></svg><span class="num">27%</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="fade"></div>
+<div class="fab"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Chat</div>
+</body></html>

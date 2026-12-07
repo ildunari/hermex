@@ -1,0 +1,132 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_ind.css">
+<style>
+/* B — RAIL & CHIPS: colored state rail down the left edge, signals as
+      small outlined chips on a second line. Denser, more "dashboard". */
+.scroll{padding:0 16px 30px}
+.rc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 13px 11px 17px;margin-bottom:8px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(20,16,10,.035)}
+.rail{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--faint)}
+.rail.run{background:linear-gradient(180deg,#7BE3AC,var(--green),#7BE3AC);
+          background-size:100% 200%;animation:railmove 2.2s linear infinite}
+@keyframes railmove{0%{background-position:50% 0}100%{background-position:50% 200%}}
+.rail.err{background:var(--red);animation:railpulse 2.4s ease-in-out infinite}
+@keyframes railpulse{0%,100%{opacity:1}50%{opacity:.35}}
+.rail.done{background:var(--blue)}
+.rail.blk{background:var(--amber)}
+.hd{display:flex;align-items:baseline;gap:8px}
+.hd .t{font-size:15.5px;font-weight:700;letter-spacing:-0.018em;flex:1;min-width:0;
+       white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .a{font-size:11.5px;font-weight:750;color:var(--faint);flex:none;font-variant-numeric:tabular-nums}
+.ln2{font-size:11.5px;font-weight:600;color:var(--dim);margin-top:3px}
+.chips{display:flex;gap:5px;margin-top:9px;flex-wrap:nowrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);
+      border-radius:7px;padding:3.5px 7px;font-size:11px;font-weight:750;color:#6E6A63;
+      background:#FBF9F5;flex:none;font-variant-numeric:tabular-nums}
+.chip.g{border-color:rgba(30,156,86,.3);background:rgba(30,156,86,.08);color:#15764130}
+.chip.g{color:#157641}
+.chip.r{border-color:rgba(211,63,44,.3);background:rgba(211,63,44,.07);color:#A32C1D}
+.chip.a{border-color:rgba(217,138,6,.35);background:rgba(217,138,6,.09);color:#8F5C05}
+.chip.b{border-color:rgba(47,102,214,.28);background:rgba(47,102,214,.07);color:#2551A8}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1">Sessions</div>
+   <div class="sub"><b>3 running</b> · 8 subagents · 61M tokens</div>
+ </div>
+ <div class="scroll" style="margin-top:16px">
+
+  <div class="rc"><div class="rail run"></div>
+    <div class="hd"><span class="t">Fix streaming reconnect</span><span class="a">now</span></div>
+    <div class="ln2">hermex · claude-opus-5</div>
+    <div class="chips">
+      <span class="chip g">◐ streaming</span>
+      <span class="chip b"><span class="agents sm"><i></i><i></i><i></i></span>&nbsp;3</span>
+      <span class="chip">↑1.2M ↓340K</span>
+      <span class="chip">⚒ 47</span>
+      <span class="chip">76%</span>
+    </div>
+  </div>
+
+  <div class="rc"><div class="rail err"></div>
+    <div class="hd"><span class="t">Migrate settings store</span><span class="a">14m</span></div>
+    <div class="ln2">craft-hermes · gpt-5.6-sol</div>
+    <div class="chips">
+      <span class="chip r">✕ tool error</span>
+      <span class="chip">↑820K ↓96K</span>
+      <span class="chip">⚒ 18</span>
+      <span class="chip">38%</span>
+    </div>
+  </div>
+
+  <div class="rc"><div class="rail done"></div>
+    <div class="hd"><span class="t">Nightly skill audit</span><span class="a">2h</span></div>
+    <div class="ln2">.hermes · grok-4.6</div>
+    <div class="chips">
+      <span class="chip b">✓ finished</span>
+      <span class="chip b"><span class="agents sm warm"><i></i><i></i><i></i><i></i><i></i></span>&nbsp;5</span>
+      <span class="chip">↑5.4M ↓1.1M</span>
+      <span class="chip">⚒ 212</span>
+    </div>
+  </div>
+
+  <div class="rc"><div class="rail run"></div>
+    <div class="hd"><span class="t">Inbox card redesign</span><span class="a">now</span></div>
+    <div class="ln2">hermex · claude-opus-5</div>
+    <div class="chips">
+      <span class="chip g">◐ editing</span>
+      <span class="chip">SessionRowView.swift</span>
+      <span class="chip">↑410K ↓77K</span>
+      <span class="chip">44%</span>
+    </div>
+  </div>
+
+  <div class="rc"><div class="rail blk"></div>
+    <div class="hd"><span class="t">Cron job triage</span><span class="a">4h</span></div>
+    <div class="ln2">.hermes · sol</div>
+    <div class="chips">
+      <span class="chip a">⏸ waiting</span>
+      <span class="chip">↑55M ↓4.2M</span>
+      <span class="chip">⚒ 903</span>
+      <span class="chip r">91%</span>
+    </div>
+  </div>
+
+  <div class="rc"><div class="rail"></div>
+    <div class="hd"><span class="t">Token counter drift</span><span class="a">3d</span></div>
+    <div class="ln2">hermex · deepseek-v4-pro</div>
+    <div class="chips">
+      <span class="chip">idle</span>
+      <span class="chip">↑120K ↓31K</span>
+      <span class="chip">⚒ 9</span>
+      <span class="chip">12%</span>
+    </div>
+  </div>
+
+  <div class="rc"><div class="rail"></div>
+    <div class="hd"><span class="t">Gateway restart audit</span><span class="a">5d</span></div>
+    <div class="ln2">.hermes · gpt-5.6-sol</div>
+    <div class="chips">
+      <span class="chip">idle</span>
+      <span class="chip b"><span class="agents sm"><i></i><i></i></span>&nbsp;2</span>
+      <span class="chip">↑2.1M ↓402K</span>
+      <span class="chip">⚒ 66</span>
+    </div>
+  </div>
+
+  <div class="rc"><div class="rail"></div>
+    <div class="hd"><span class="t">Skill catalog merge</span><span class="a">6d</span></div>
+    <div class="ln2">agent-skills · grok-4.6</div>
+    <div class="chips">
+      <span class="chip">idle</span>
+      <span class="chip">↑780K ↓150K</span>
+      <span class="chip">⚒ 34</span>
+      <span class="chip">19%</span>
+    </div>
+  </div>
+
+ </div>
+ <div class="home"></div>
+</div>

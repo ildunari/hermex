@@ -1,0 +1,142 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_ind.css">
+<style>
+/* C — TELEMETRY: two-line compact rows, tabular monospace numerics in fixed
+      columns. Maximum sessions per screen. Reads like a process monitor. */
+body{background:#F4F2ED}
+.scroll{padding:0 12px 30px}
+.grp{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+     color:var(--faint);padding:14px 8px 7px}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;margin-bottom:6px;position:relative}
+.l1{display:flex;align-items:center;gap:8px}
+.l1 .t{font-size:14.5px;font-weight:700;letter-spacing:-0.015em;flex:1;min-width:0;
+       white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l2{display:grid;grid-template-columns:96px 54px 54px 48px 44px 1fr;align-items:center;
+    margin-top:6px;font:650 11px/1 "SF Mono",ui-monospace,Menlo,monospace;color:var(--dim);
+    font-variant-numeric:tabular-nums}
+.c{display:flex;align-items:center;gap:3px;min-width:0}
+.c.r{justify-content:flex-end}
+.c b{color:#57534C;font-weight:750}
+.mdl{font:700 10.5px/1 "SF Mono",ui-monospace,monospace;color:#8B8781;
+     background:#F2EFE8;border:1px solid var(--line);border-radius:5px;padding:3px 5px;flex:none}
+.ag{display:inline-flex;align-items:center}
+.ag i{width:9px;height:9px;border-radius:50%;background:var(--blue);border:1.5px solid var(--card);
+      margin-right:-3.5px}
+.ag.w i{background:#7C5CE0}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1" style="font-size:30px">Sessions</div>
+   <div class="sub"><b>3 active</b> · 8 sub · ↑61M ↓5.8M</div>
+ </div>
+ <div class="scroll" style="margin-top:12px">
+
+  <div class="grp">Active</div>
+
+  <div class="tr st-run">
+    <div class="l1"><span class="live-dot"></span>
+      <span class="t">Fix streaming reconnect</span>
+      <span class="mdl">opus-5</span></div>
+    <div class="l2">
+      <span class="c">hermex</span>
+      <span class="c r">↑<b>1.2M</b></span>
+      <span class="c r">↓<b>340K</b></span>
+      <span class="c r"><span class="ag"><i></i><i></i><i></i></span>&nbsp;<b>3</b></span>
+      <span class="c r">⚒<b>47</b></span>
+      <span class="c r" style="padding-left:10px"><span class="ring" style="--p:76%;width:13px;height:13px"></span>&nbsp;<b>76%</b></span>
+    </div>
+  </div>
+
+  <div class="tr st-run">
+    <div class="l1"><span class="live-dot"></span>
+      <span class="t">Inbox card redesign</span>
+      <span class="mdl">opus-5</span></div>
+    <div class="l2">
+      <span class="c">hermex</span>
+      <span class="c r">↑<b>410K</b></span>
+      <span class="c r">↓<b>77K</b></span>
+      <span class="c r">—</span>
+      <span class="c r">⚒<b>12</b></span>
+      <span class="c r" style="padding-left:10px"><span class="ring" style="--p:44%;width:13px;height:13px"></span>&nbsp;<b>44%</b></span>
+    </div>
+  </div>
+
+  <div class="tr st-err">
+    <div class="l1"><span class="live-dot r"></span>
+      <span class="t">Migrate settings store</span>
+      <span class="mdl">sol</span></div>
+    <div class="l2">
+      <span class="c">craft-hermes</span>
+      <span class="c r">↑<b>820K</b></span>
+      <span class="c r">↓<b>96K</b></span>
+      <span class="c r">—</span>
+      <span class="c r">⚒<b>18</b></span>
+      <span class="c r" style="color:var(--red);padding-left:10px">error</span>
+    </div>
+  </div>
+
+  <div class="grp">Waiting</div>
+
+  <div class="tr st-block">
+    <div class="l1"><span class="live-dot a"></span>
+      <span class="t">Cron job triage</span>
+      <span class="mdl">sol</span></div>
+    <div class="l2">
+      <span class="c">.hermes</span>
+      <span class="c r">↑<b>55M</b></span>
+      <span class="c r">↓<b>4.2M</b></span>
+      <span class="c r">—</span>
+      <span class="c r">⚒<b>903</b></span>
+      <span class="c r" style="padding-left:10px"><span class="ring crit" style="--p:91%;width:13px;height:13px"></span>&nbsp;<b>91%</b></span>
+    </div>
+  </div>
+
+  <div class="grp">Recent</div>
+
+  <div class="tr">
+    <div class="l1"><span class="live-dot b" style="animation:none"></span>
+      <span class="t">Nightly skill audit</span>
+      <span class="mdl">grok-4.6</span></div>
+    <div class="l2">
+      <span class="c">.hermes</span>
+      <span class="c r">↑<b>5.4M</b></span>
+      <span class="c r">↓<b>1.1M</b></span>
+      <span class="c r"><span class="ag w"><i></i><i></i><i></i><i></i><i></i></span>&nbsp;<b>5</b></span>
+      <span class="c r">⚒<b>212</b></span>
+      <span class="c r" style="padding-left:10px">2h</span>
+    </div>
+  </div>
+
+  <div class="tr">
+    <div class="l1"><span class="live-dot idle"></span>
+      <span class="t">Token counter drift</span>
+      <span class="mdl">ds-v4</span></div>
+    <div class="l2">
+      <span class="c">hermex</span>
+      <span class="c r">↑<b>120K</b></span>
+      <span class="c r">↓<b>31K</b></span>
+      <span class="c r">—</span>
+      <span class="c r">⚒<b>9</b></span>
+      <span class="c r" style="padding-left:10px">3d</span>
+    </div>
+  </div>
+
+  <div class="tr">
+    <div class="l1"><span class="live-dot idle"></span>
+      <span class="t">Gateway restart audit</span>
+      <span class="mdl">sol</span></div>
+    <div class="l2">
+      <span class="c">.hermes</span>
+      <span class="c r">↑<b>2.1M</b></span>
+      <span class="c r">↓<b>402K</b></span>
+      <span class="c r"><span class="ag"><i></i><i></i></span>&nbsp;<b>2</b></span>
+      <span class="c r">⚒<b>66</b></span>
+      <span class="c r" style="padding-left:10px">5d</span>
+    </div>
+  </div>
+
+ </div>
+ <div class="home"></div>
+</div>

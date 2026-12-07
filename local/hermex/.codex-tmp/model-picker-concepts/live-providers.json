@@ -1,0 +1,4257 @@
+{
+  "providers": [
+    {
+      "id": "openai-codex",
+      "display_name": "Codex",
+      "has_key": true,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": true,
+      "key_source": "oauth",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "gpt-5.6-sol",
+          "label": "GPT 5.6 Sol"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "label": "GPT 5.6 Terra"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "label": "GPT 5.6 Luna"
+        },
+        {
+          "id": "gpt-daybreak-blue-latest",
+          "label": "GPT Daybreak Blue Latest"
+        },
+        {
+          "id": "gpt-5.5",
+          "label": "GPT 5.5"
+        },
+        {
+          "id": "gpt-5.4",
+          "label": "GPT 5.4"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "label": "GPT 5.4 Mini"
+        },
+        {
+          "id": "gpt-5.3-codex-spark",
+          "label": "GPT 5.3 Codex Spark"
+        },
+        {
+          "id": "gpt-5.6-sol-pro",
+          "label": "GPT 5.6 Sol Pro"
+        },
+        {
+          "id": "gpt-5.6-terra-pro",
+          "label": "GPT 5.6 Terra Pro"
+        },
+        {
+          "id": "gpt-5.6-luna-pro",
+          "label": "GPT 5.6 Luna Pro"
+        }
+      ],
+      "models_total": 11
+    },
+    {
+      "id": "deepseek",
+      "display_name": "DeepSeek",
+      "has_key": true,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "env_var",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "deepseek-v4-flash",
+          "label": "DeepSeek V4 Flash"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "label": "DeepSeek V4 Pro"
+        },
+        {
+          "id": "deepseek-chat-v3-0324",
+          "label": "DeepSeek V3 (legacy)"
+        },
+        {
+          "id": "deepseek-reasoner",
+          "label": "DeepSeek Reasoner (legacy)"
+        }
+      ],
+      "models_total": 4
+    },
+    {
+      "id": "fireworks",
+      "display_name": "Fireworks AI",
+      "has_key": true,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "env_var",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "accounts/fireworks/models/kimi-k2p6",
+          "label": "Kimi K2p6"
+        },
+        {
+          "id": "accounts/fireworks/models/glm-5p2",
+          "label": "GLM 5p2"
+        },
+        {
+          "id": "accounts/fireworks/models/kimi-k2p7-code",
+          "label": "Kimi K2p7 Code"
+        },
+        {
+          "id": "accounts/fireworks/routers/kimi-k3-fast",
+          "label": "accounts/fireworks/routers/kimi-k3-fast"
+        }
+      ],
+      "models_total": 4
+    },
+    {
+      "id": "gemini",
+      "display_name": "Gemini",
+      "has_key": true,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "config_yaml",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "label": "Gemini 2.5 Pro"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "label": "Gemini 2.5 Flash"
+        },
+        {
+          "id": "gemini-3-pro-preview",
+          "label": "Gemini 3 Pro Preview"
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "label": "Gemini 3.6 Flash"
+        }
+      ],
+      "models_total": 7
+    },
+    {
+      "id": "google",
+      "display_name": "Google",
+      "has_key": true,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "env_var",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "label": "Gemini 2.5 Pro"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "label": "Gemini 2.5 Flash"
+        }
+      ],
+      "models_total": 5
+    },
+    {
+      "id": "kimi-coding",
+      "display_name": "Kimi / Moonshot",
+      "has_key": true,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "env_var",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "moonshot-v1-8k",
+          "label": "Moonshot v1 8k"
+        },
+        {
+          "id": "moonshot-v1-32k",
+          "label": "Moonshot v1 32k"
+        },
+        {
+          "id": "moonshot-v1-128k",
+          "label": "Moonshot v1 128k"
+        },
+        {
+          "id": "kimi-latest",
+          "label": "Kimi Latest"
+        },
+        {
+          "id": "kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "kimi-k3",
+          "label": "Kimi K3"
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "id": "kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "kimi-for-coding",
+          "label": "Kimi For Coding"
+        },
+        {
+          "id": "kimi-for-coding-highspeed",
+          "label": "Kimi For Coding Highspeed"
+        },
+        {
+          "id": "kimi-k2-thinking",
+          "label": "Kimi K2 Thinking"
+        },
+        {
+          "id": "kimi-k2-thinking-turbo",
+          "label": "Kimi K2 Thinking Turbo"
+        },
+        {
+          "id": "kimi-k2-turbo-preview",
+          "label": "Kimi K2 Turbo Preview"
+        },
+        {
+          "id": "kimi-k2-0905-preview",
+          "label": "Kimi K2 0905 Preview"
+        },
+        {
+          "id": "kimi-k3",
+          "label": "kimi-k3"
+        }
+      ],
+      "models_total": 15
+    },
+    {
+      "id": "qwen-oauth",
+      "display_name": "qwen-oauth",
+      "has_key": true,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": true,
+      "key_source": "config_yaml",
+      "auth_error": "Qwen OAuth refresh failed. Re-run 'qwen auth qwen-oauth'. Response: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body bgcolor=\"white\">\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>alibaba-ga</center>\r\n</body>\r\n</html>",
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "vibeproxy",
+      "display_name": "VibeProxy",
+      "has_key": true,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "config_yaml",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "claude-fable-5",
+          "label": "Claude Fable 5"
+        },
+        {
+          "id": "claude-opus-5",
+          "label": "Claude Opus 5"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "claude-haiku-4-5-20251001",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "gemini-3.6-flash-high",
+          "label": "Gemini 3.6 Flash"
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "label": "Gemini 3.1 Pro"
+        },
+        {
+          "id": "claude-3-7-sonnet-20250219",
+          "label": "Claude 3.7 Sonnet"
+        },
+        {
+          "id": "grok-4.5",
+          "label": "Grok 4.5"
+        },
+        {
+          "id": "gemini-3-flash-agent",
+          "label": "Gemini 3 Flash Agent"
+        },
+        {
+          "id": "glm-5v-turbo",
+          "label": "GLM 5v Turbo"
+        },
+        {
+          "id": "claude-sonnet-4-5-20250929",
+          "label": "Claude Sonnet 4.5"
+        },
+        {
+          "id": "claude-opus-4-20250514",
+          "label": "Claude Opus 4"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "label": "GPT 5.6 Terra"
+        },
+        {
+          "id": "codex-auto-review",
+          "label": "Codex Auto Review"
+        },
+        {
+          "id": "gpt-image-2",
+          "label": "GPT Image 2"
+        },
+        {
+          "id": "gemini-3.5-flash-low",
+          "label": "Gemini 3.5 Flash"
+        },
+        {
+          "id": "claude-opus-4-1-20250805",
+          "label": "Claude Opus 4.1"
+        },
+        {
+          "id": "claude-opus-4-6-thinking",
+          "label": "Claude Opus 4.6 Thinking"
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "kimi-k3",
+          "label": "Kimi K3"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        },
+        {
+          "id": "glm-5.1",
+          "label": "GLM 5.1"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "label": "DeepSeek V4 Flash"
+        },
+        {
+          "id": "claude-opus-4-6",
+          "label": "Claude Opus 4.6"
+        },
+        {
+          "id": "grok-imagine-video",
+          "label": "Grok Imagine Video"
+        },
+        {
+          "id": "glm-4.7",
+          "label": "GLM 4.7"
+        },
+        {
+          "id": "kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "grok-4.3",
+          "label": "Grok 4.3"
+        },
+        {
+          "id": "grok-3-mini-fast",
+          "label": "Grok 3 Mini Fast"
+        },
+        {
+          "id": "grok-imagine-video-1.5-preview",
+          "label": "Grok Imagine Video 1.5 Preview"
+        },
+        {
+          "id": "gpt-5.3-codex-spark",
+          "label": "GPT 5.3 Codex Spark"
+        },
+        {
+          "id": "gpt-5.4",
+          "label": "GPT 5.4"
+        },
+        {
+          "id": "gpt-5.5",
+          "label": "GPT 5.5"
+        },
+        {
+          "id": "grok-imagine-image-quality",
+          "label": "Grok Imagine Image Quality"
+        },
+        {
+          "id": "glm-4-plus",
+          "label": "GLM 4 Plus"
+        },
+        {
+          "id": "kimi-k2.7-code-highspeed",
+          "label": "Kimi K2.7 Code Highspeed"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "claude-opus-4-5-20251101",
+          "label": "Claude Opus 4.5"
+        },
+        {
+          "id": "claude-3-5-haiku-20241022",
+          "label": "Claude 3.5 Haiku"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "label": "GPT 5.4 Mini"
+        },
+        {
+          "id": "glm-4-flash",
+          "label": "GLM 4 Flash"
+        },
+        {
+          "id": "gpt-image-1.5",
+          "label": "GPT Image 1.5"
+        },
+        {
+          "id": "glm-5.2",
+          "label": "GLM 5.2"
+        },
+        {
+          "id": "claude-sonnet-4-20250514",
+          "label": "Claude Sonnet 4"
+        },
+        {
+          "id": "grok-4.20-0309-non-reasoning",
+          "label": "Grok 4.20 0309 Non Reasoning"
+        },
+        {
+          "id": "gpt-oss-120b-medium",
+          "label": "GPT Oss 120b Medium"
+        },
+        {
+          "id": "gemini-3.1-flash-lite",
+          "label": "Gemini 3.1 Flash Lite"
+        },
+        {
+          "id": "grok-imagine-image",
+          "label": "Grok Imagine Image"
+        },
+        {
+          "id": "grok-4.6",
+          "label": "Grok 4.6"
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "id": "grok-3-mini",
+          "label": "Grok 3 Mini"
+        },
+        {
+          "id": "gemini-3.1-pro-low",
+          "label": "Gemini 3.1 Pro"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "claude-opus-4-8",
+          "label": "Claude Opus 4.8"
+        },
+        {
+          "id": "grok-build-0.1",
+          "label": "Grok Build 0.1"
+        },
+        {
+          "id": "grok-4.20-multi-agent-0309",
+          "label": "Grok 4.20 Multi Agent 0309"
+        },
+        {
+          "id": "grok-imagine-video-1.5",
+          "label": "Grok Imagine Video 1.5"
+        },
+        {
+          "id": "gemini-pro-agent",
+          "label": "Gemini Pro Agent"
+        },
+        {
+          "id": "gemini-3.5-flash-extra-low",
+          "label": "Gemini 3.5 Flash"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "label": "GPT 5.6 Luna"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "label": "DeepSeek V4 Pro"
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "label": "GPT 5.6 Sol"
+        },
+        {
+          "id": "grok-4.20-0309-reasoning",
+          "label": "Grok 4.20 0309 Reasoning"
+        },
+        {
+          "id": "grok-composer-2.5-fast",
+          "label": "Grok Composer 2.5 Fast"
+        },
+        {
+          "id": "gemini-3-flash",
+          "label": "Gemini 3 Flash"
+        },
+        {
+          "id": "gemini-3.1-flash-image",
+          "label": "Gemini 3.1 Flash Image"
+        },
+        {
+          "id": "glm-4-air",
+          "label": "GLM 4 Air"
+        },
+        {
+          "id": "claude-fable-5",
+          "label": "claude-fable-5"
+        },
+        {
+          "id": "claude-opus-5",
+          "label": "claude-opus-5"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "label": "claude-sonnet-5"
+        },
+        {
+          "id": "claude-haiku-4-5-20251001",
+          "label": "claude-haiku-4-5-20251001"
+        },
+        {
+          "id": "gemini-3.6-flash-high",
+          "label": "gemini-3.6-flash-high"
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "label": "gemini-3.1-pro"
+        }
+      ],
+      "models_total": 74
+    },
+    {
+      "id": "zai",
+      "display_name": "zAI",
+      "has_key": true,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "env_var",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "glm-5.2",
+          "label": "GLM-5.2"
+        },
+        {
+          "id": "glm-5.1",
+          "label": "GLM-5.1"
+        },
+        {
+          "id": "glm-5",
+          "label": "GLM-5"
+        },
+        {
+          "id": "glm-5-turbo",
+          "label": "GLM-5 Turbo"
+        },
+        {
+          "id": "glm-4.7",
+          "label": "GLM-4.7"
+        },
+        {
+          "id": "glm-4.5",
+          "label": "GLM-4.5"
+        },
+        {
+          "id": "glm-4.5-flash",
+          "label": "GLM-4.5 Flash"
+        },
+        {
+          "id": "glm-5v-turbo",
+          "label": "GLM 5v Turbo"
+        }
+      ],
+      "models_total": 8
+    },
+    {
+      "id": "actual",
+      "display_name": "Actual Computer",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "ai-gateway",
+      "display_name": "ai-gateway",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "moonshotai/kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "alibaba/qwen3.6-plus",
+          "label": "Qwen3.6 Plus"
+        },
+        {
+          "id": "zai/glm-5.1",
+          "label": "GLM 5.1"
+        },
+        {
+          "id": "minimax/minimax-m2.7",
+          "label": "Minimax M2.7"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "anthropic/claude-opus-4.7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "anthropic/claude-opus-4.6",
+          "label": "Claude Opus 4.6"
+        },
+        {
+          "id": "anthropic/claude-haiku-4.5",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "openai/gpt-5.4",
+          "label": "GPT 5.4"
+        },
+        {
+          "id": "openai/gpt-5.4-mini",
+          "label": "GPT 5.4 Mini"
+        },
+        {
+          "id": "openai/gpt-5.3-codex",
+          "label": "GPT 5.3 Codex"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "google/gemini-3-flash",
+          "label": "Gemini 3 Flash"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "xai/grok-4.20-reasoning",
+          "label": "Grok 4.20 Reasoning"
+        }
+      ],
+      "models_total": 15
+    },
+    {
+      "id": "alibaba",
+      "display_name": "Alibaba",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "alibaba-coding-plan",
+      "display_name": "Alibaba Cloud (Coding Plan)",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "qwen3.7-plus",
+          "label": "Qwen3.7 Plus"
+        },
+        {
+          "id": "qwen3.6-plus",
+          "label": "Qwen3.6 Plus"
+        },
+        {
+          "id": "qwen3.5-plus",
+          "label": "Qwen3.5 Plus"
+        },
+        {
+          "id": "qwen3-max-2026-01-23",
+          "label": "Qwen3 Max 2026.01 23"
+        },
+        {
+          "id": "qwen3-coder-plus",
+          "label": "Qwen3 Coder Plus"
+        },
+        {
+          "id": "qwen3-coder-next",
+          "label": "Qwen3 Coder Next"
+        },
+        {
+          "id": "kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "glm-5",
+          "label": "GLM 5"
+        },
+        {
+          "id": "glm-4.7",
+          "label": "GLM 4.7"
+        },
+        {
+          "id": "MiniMax-M2.5",
+          "label": "MiniMax M2.5"
+        }
+      ],
+      "models_total": 10
+    },
+    {
+      "id": "anthropic",
+      "display_name": "Anthropic",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "claude-opus-4.7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "claude-opus-4.6",
+          "label": "Claude Opus 4.6"
+        },
+        {
+          "id": "claude-sonnet-4.6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "claude-sonnet-4-5",
+          "label": "Claude Sonnet 4.5"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "claude-fable-5",
+          "label": "Claude Fable 5"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "claude-opus-4-8",
+          "label": "Claude Opus 4.8"
+        },
+        {
+          "id": "claude-opus-4-5-20251101",
+          "label": "Claude Opus 4.5"
+        },
+        {
+          "id": "claude-sonnet-4-5-20250929",
+          "label": "Claude Sonnet 4.5"
+        },
+        {
+          "id": "claude-opus-4-20250514",
+          "label": "Claude Opus 4"
+        },
+        {
+          "id": "claude-sonnet-4-20250514",
+          "label": "Claude Sonnet 4"
+        },
+        {
+          "id": "claude-haiku-4-5-20251001",
+          "label": "Claude Haiku 4.5"
+        }
+      ],
+      "models_total": 13
+    },
+    {
+      "id": "arcee",
+      "display_name": "arcee",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "trinity-large-thinking",
+          "label": "Trinity Large Thinking"
+        },
+        {
+          "id": "trinity-large-preview",
+          "label": "Trinity Large Preview"
+        },
+        {
+          "id": "trinity-mini",
+          "label": "Trinity Mini"
+        }
+      ],
+      "models_total": 3
+    },
+    {
+      "id": "atomic",
+      "display_name": "Atomic",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "janhq/Jan-code-4b-gguf",
+          "label": "janhq/Jan-code-4b-gguf"
+        },
+        {
+          "id": "qwen36-ablit-atomic",
+          "label": "qwen36-ablit-atomic"
+        },
+        {
+          "id": "qwopus-atomic",
+          "label": "qwopus-atomic"
+        }
+      ],
+      "models_total": 3
+    },
+    {
+      "id": "azure-foundry",
+      "display_name": "Azure Foundry",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "bedrock",
+      "display_name": "AWS Bedrock",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "global.anthropic.claude-opus-4-7",
+          "label": "Global Anthropic Claude Opus 4.7"
+        },
+        {
+          "id": "global.anthropic.claude-opus-4-6-v1",
+          "label": "Global Anthropic Claude Opus 4.6"
+        },
+        {
+          "id": "global.anthropic.claude-sonnet-4-6",
+          "label": "Global Anthropic Claude Sonnet 4.6"
+        },
+        {
+          "id": "global.anthropic.claude-opus-4-5-20251101-v1:0",
+          "label": "GLOBAL Anthropic Claude Opus 4.5"
+        },
+        {
+          "id": "global.anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "label": "Global Claude Sonnet 4.5"
+        },
+        {
+          "id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "label": "Global Anthropic Claude Haiku 4.5"
+        },
+        {
+          "id": "us.anthropic.claude-sonnet-5",
+          "label": "Us.anthropic.claude Sonnet 5"
+        },
+        {
+          "id": "us.anthropic.claude-sonnet-4-6",
+          "label": "Us.anthropic.claude Sonnet 4.6"
+        },
+        {
+          "id": "us.anthropic.claude-opus-4-6-v1",
+          "label": "Us.anthropic.claude Opus 4.6 V1"
+        },
+        {
+          "id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "label": "Us.anthropic.claude Haiku 4.5 20251001 V1 0"
+        },
+        {
+          "id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "label": "Us.anthropic.claude Sonnet 4.5 20250929 V1 0"
+        },
+        {
+          "id": "us.amazon.nova-pro-v1:0",
+          "label": "Us.amazon.nova Pro V1 0"
+        },
+        {
+          "id": "us.amazon.nova-lite-v1:0",
+          "label": "Us.amazon.nova Lite V1 0"
+        },
+        {
+          "id": "us.amazon.nova-micro-v1:0",
+          "label": "Us.amazon.nova Micro V1 0"
+        },
+        {
+          "id": "deepseek.v3.2",
+          "label": "Deepseek.v3.2"
+        },
+        {
+          "id": "us.meta.llama4-maverick-17b-instruct-v1:0",
+          "label": "Us.meta.llama4 Maverick 17b Instruct V1 0"
+        },
+        {
+          "id": "us.meta.llama4-scout-17b-instruct-v1:0",
+          "label": "Us.meta.llama4 Scout 17b Instruct V1 0"
+        }
+      ],
+      "models_total": 17
+    },
+    {
+      "id": "copilot",
+      "display_name": "GitHub Copilot",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": true,
+      "key_source": "oauth",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "claude-opus-4.8",
+          "label": "Claude Opus 4.8"
+        },
+        {
+          "id": "claude-opus-4.7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "claude-opus-4.6",
+          "label": "Claude Opus 4.6"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "claude-sonnet-4.6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "claude-sonnet-4.5",
+          "label": "Claude Sonnet 4.5"
+        },
+        {
+          "id": "claude-haiku-4.5",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "gpt-5.5",
+          "label": "GPT-5.5"
+        },
+        {
+          "id": "gpt-5.4",
+          "label": "GPT-5.4"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "label": "GPT-5.4 Mini"
+        },
+        {
+          "id": "gpt-5.3-codex",
+          "label": "GPT-5.3 Codex"
+        },
+        {
+          "id": "gpt-5-mini",
+          "label": "GPT-5 Mini"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "gemini-3.5-flash",
+          "label": "Gemini 3.5 Flash"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "label": "Gemini 2.5 Pro"
+        },
+        {
+          "id": "mai-code-1-flash-picker",
+          "label": "MAI Code 1 Flash"
+        },
+        {
+          "id": "gpt-4o",
+          "label": "GPT-4o"
+        },
+        {
+          "id": "gpt-5.2-codex",
+          "label": "GPT 5.2 Codex"
+        },
+        {
+          "id": "gpt-4.1",
+          "label": "GPT 4.1"
+        },
+        {
+          "id": "gpt-4o-mini",
+          "label": "GPT 4o Mini"
+        },
+        {
+          "id": "claude-sonnet-4",
+          "label": "Claude Sonnet 4"
+        },
+        {
+          "id": "gemini-3-pro-preview",
+          "label": "Gemini 3 Pro Preview"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        }
+      ],
+      "models_total": 23
+    },
+    {
+      "id": "copilot-acp",
+      "display_name": "copilot-acp",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": true,
+      "key_source": "oauth",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "gpt-5.4",
+          "label": "GPT 5.4"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "label": "GPT 5.4 Mini"
+        },
+        {
+          "id": "gpt-5-mini",
+          "label": "GPT 5 Mini"
+        },
+        {
+          "id": "gpt-5.3-codex",
+          "label": "GPT 5.3 Codex"
+        },
+        {
+          "id": "gpt-5.2-codex",
+          "label": "GPT 5.2 Codex"
+        },
+        {
+          "id": "gpt-4.1",
+          "label": "GPT 4.1"
+        },
+        {
+          "id": "gpt-4o",
+          "label": "GPT 4o"
+        },
+        {
+          "id": "gpt-4o-mini",
+          "label": "GPT 4o Mini"
+        },
+        {
+          "id": "claude-sonnet-4.6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "claude-sonnet-4",
+          "label": "Claude Sonnet 4"
+        },
+        {
+          "id": "claude-sonnet-4.5",
+          "label": "Claude Sonnet 4.5"
+        },
+        {
+          "id": "claude-haiku-4.5",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "gemini-3-pro-preview",
+          "label": "Gemini 3 Pro Preview"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "label": "Gemini 2.5 Pro"
+        }
+      ],
+      "models_total": 17
+    },
+    {
+      "id": "cursor-acp",
+      "display_name": "Cursor ACP",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "cursor/composer-2.5",
+          "label": "Composer 2.5"
+        },
+        {
+          "id": "cursor/composer-2",
+          "label": "Composer 2"
+        },
+        {
+          "id": "cursor/default",
+          "label": "Default"
+        },
+        {
+          "id": "cursor-acp",
+          "label": "Cursor ACP"
+        }
+      ],
+      "models_total": 4
+    },
+    {
+      "id": "deepinfra",
+      "display_name": "DeepInfra",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Flash",
+          "label": "DeepSeek V4 Flash"
+        },
+        {
+          "id": "Qwen/Qwen3.5-397B-A17B",
+          "label": "Qwen3.5 397B A17B"
+        },
+        {
+          "id": "moonshotai/Kimi-K2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "zai-org/GLM-5.2",
+          "label": "GLM 5.2"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Pro",
+          "label": "DeepSeek V4 Pro"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.2",
+          "label": "DeepSeek V3.2"
+        },
+        {
+          "id": "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo",
+          "label": "Meta Llama 3.1 70B Instruct Turbo"
+        },
+        {
+          "id": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+          "label": "Meta Llama 3.1 8B Instruct Turbo"
+        },
+        {
+          "id": "meta-models/Muse-Glimmer-30B",
+          "label": "Muse Glimmer 30B"
+        },
+        {
+          "id": "inclusionAI/Ling-3.0-flash",
+          "label": "Ling 3.0 Flash"
+        },
+        {
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning",
+          "label": "NVIDIA Nemotron 3.5 Lightning"
+        },
+        {
+          "id": "Qwen/Qwen3.8-Max",
+          "label": "Qwen3.8 Max"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "label": "DeepSeek V4 Flash 0731"
+        },
+        {
+          "id": "thinkingmachines/Inkling-Small",
+          "label": "Inkling Small"
+        },
+        {
+          "id": "moonshotai/Kimi-K3",
+          "label": "Kimi K3"
+        },
+        {
+          "id": "openai/gpt-oss-120b-Ultra",
+          "label": "GPT Oss 120b Ultra"
+        },
+        {
+          "id": "google/gemma-4-31B-it-Ultra",
+          "label": "Gemma 4 31B It Ultra"
+        },
+        {
+          "id": "anthropic/claude-opus-5",
+          "label": "Claude Opus 5"
+        },
+        {
+          "id": "thinkingmachines/Inkling",
+          "label": "Inkling"
+        },
+        {
+          "id": "google/gemma-4-E4B-it",
+          "label": "Gemma 4 E4B It"
+        },
+        {
+          "id": "tencent/Hy3",
+          "label": "Hy3"
+        },
+        {
+          "id": "anthropic/claude-fable-5",
+          "label": "Claude Fable 5"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M3",
+          "label": "MiniMax M3"
+        },
+        {
+          "id": "moonshotai/Kimi-K2.7-Code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M2.7-Turbo",
+          "label": "MiniMax M2.7 Turbo"
+        },
+        {
+          "id": "stepfun-ai/Step-3.7-Flash",
+          "label": "Step 3.7 Flash"
+        },
+        {
+          "id": "nvidia/Nemotron-Content-Safety-3.5",
+          "label": "Nemotron Content Safety 3.5"
+        },
+        {
+          "id": "anthropic/claude-opus-4-8",
+          "label": "Claude Opus 4.8"
+        },
+        {
+          "id": "google/gemini-3.5-flash",
+          "label": "Gemini 3.5 Flash"
+        },
+        {
+          "id": "Qwen/Qwen3.7-Max",
+          "label": "Qwen3.7 Max"
+        },
+        {
+          "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+          "label": "NVIDIA Nemotron 3 Ultra 550B A55B"
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M2.7",
+          "label": "MiniMax M2.7"
+        },
+        {
+          "id": "anthropic/claude-haiku-4-5",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4-6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "anthropic/claude-opus-4-7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite",
+          "label": "Gemini 3.1 Flash Lite"
+        },
+        {
+          "id": "google/gemini-3.1-pro",
+          "label": "Gemini 3.1 Pro"
+        },
+        {
+          "id": "google/gemma-4-31B-it-turbo",
+          "label": "Gemma 4 31B It Turbo"
+        },
+        {
+          "id": "XiaomiMiMo/MiMo-V2.5-Pro",
+          "label": "MiMo V2.5 Pro"
+        },
+        {
+          "id": "Qwen/Qwen3.6-27B",
+          "label": "Qwen3.6 27B"
+        },
+        {
+          "id": "XiaomiMiMo/MiMo-V2.5",
+          "label": "MiMo V2.5"
+        },
+        {
+          "id": "ByteDance/Seed-2.0-code",
+          "label": "Seed 2.0 Code"
+        },
+        {
+          "id": "Qwen/Qwen3.6-35B-A3B",
+          "label": "Qwen3.6 35B A3B"
+        },
+        {
+          "id": "google/gemma-4-31B-it",
+          "label": "Gemma 4 31B It"
+        },
+        {
+          "id": "zai-org/GLM-5.1",
+          "label": "GLM 5.1"
+        },
+        {
+          "id": "google/gemma-4-26B-A4B-it",
+          "label": "Gemma 4 26B A4B It"
+        },
+        {
+          "id": "ByteDance/Seed-2.0-pro",
+          "label": "Seed 2.0 Pro"
+        },
+        {
+          "id": "Qwen/Qwen3.5-122B-A10B",
+          "label": "Qwen3.5 122B A10B"
+        },
+        {
+          "id": "Qwen/Qwen3.5-35B-A3B",
+          "label": "Qwen3.5 35B A3B"
+        },
+        {
+          "id": "Qwen/Qwen3.5-27B",
+          "label": "Qwen3.5 27B"
+        },
+        {
+          "id": "Qwen/Qwen3.5-9B",
+          "label": "Qwen3.5 9B"
+        },
+        {
+          "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B",
+          "label": "NVIDIA Nemotron 3 Super 120B A12B"
+        },
+        {
+          "id": "ByteDance/Seed-2.0-mini",
+          "label": "Seed 2.0 Mini"
+        },
+        {
+          "id": "ByteDance/Seed-1.8",
+          "label": "Seed 1.8"
+        },
+        {
+          "id": "Qwen/Qwen3-Max-Thinking",
+          "label": "Qwen3 Max Thinking"
+        },
+        {
+          "id": "zai-org/GLM-5",
+          "label": "GLM 5"
+        },
+        {
+          "id": "Qwen/Qwen3-Max",
+          "label": "Qwen3 Max"
+        },
+        {
+          "id": "zai-org/GLM-4.7-Flash",
+          "label": "GLM 4.7 Flash"
+        },
+        {
+          "id": "moonshotai/Kimi-K2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "zai-org/GLM-4.7",
+          "label": "GLM 4.7"
+        },
+        {
+          "id": "nvidia/Nemotron-3-Nano-30B-A3B",
+          "label": "Nemotron 3 Nano 30B A3B"
+        },
+        {
+          "id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+          "label": "Qwen3 VL 30B A3B Instruct"
+        },
+        {
+          "id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+          "label": "Qwen3 VL 235B A22B Instruct"
+        },
+        {
+          "id": "zai-org/GLM-4.6",
+          "label": "GLM 4.6"
+        },
+        {
+          "id": "openai/gpt-oss-120b-Turbo",
+          "label": "GPT Oss 120b Turbo"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.1-Terminus",
+          "label": "DeepSeek V3.1 Terminus"
+        },
+        {
+          "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+          "label": "Qwen3 Next 80B A3B Instruct"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.1",
+          "label": "DeepSeek V3.1"
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "label": "GPT Oss 20b"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "GPT Oss 120b"
+        },
+        {
+          "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct-Turbo",
+          "label": "Qwen3 Coder 480B A35B Instruct Turbo"
+        },
+        {
+          "id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+          "label": "Qwen3 235B A22B Thinking 2507"
+        },
+        {
+          "id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+          "label": "Qwen3 235B A22B Instruct 2507"
+        },
+        {
+          "id": "NousResearch/Hermes-3-Llama-3.1-70B",
+          "label": "Hermes 3 Llama 3.1 70B"
+        },
+        {
+          "id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+          "label": "Mistral Small 3.2 24B Instruct 2506"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1-0528",
+          "label": "DeepSeek R1 0528"
+        },
+        {
+          "id": "Qwen/Qwen3-14B",
+          "label": "Qwen3 14B"
+        },
+        {
+          "id": "Qwen/Qwen3-32B",
+          "label": "Qwen3 32B"
+        },
+        {
+          "id": "Qwen/Qwen3-30B-A3B",
+          "label": "Qwen3 30B A3B"
+        },
+        {
+          "id": "meta-llama/Llama-Guard-4-12B",
+          "label": "Llama Guard 4 12B"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "label": "Gemini 2.5 Flash"
+        },
+        {
+          "id": "google/gemini-2.5-pro",
+          "label": "Gemini 2.5 Pro"
+        },
+        {
+          "id": "Sao10K/L3-8B-Lunaris-v1-Turbo",
+          "label": "L3 8B Lunaris V1 Turbo"
+        },
+        {
+          "id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+          "label": "Llama 4 Maverick 17B 128E Instruct FP8"
+        },
+        {
+          "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+          "label": "Llama 4 Scout 17B 16E Instruct"
+        },
+        {
+          "id": "google/gemma-3-4b-it",
+          "label": "Gemma 3 4b It"
+        },
+        {
+          "id": "google/gemma-3-12b-it",
+          "label": "Gemma 3 12b It"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3-0324",
+          "label": "DeepSeek V3 0324"
+        },
+        {
+          "id": "google/gemma-3-27b-it",
+          "label": "Gemma 3 27b It"
+        },
+        {
+          "id": "google/gemini-1.5-flash-8b",
+          "label": "Gemini 1.5 Flash 8b"
+        },
+        {
+          "id": "google/gemini-1.5-flash",
+          "label": "Gemini 1.5 Flash"
+        },
+        {
+          "id": "mistralai/Mistral-Small-24B-Instruct-2501",
+          "label": "Mistral Small 24B Instruct 2501"
+        },
+        {
+          "id": "microsoft/phi-4",
+          "label": "Phi 4"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3",
+          "label": "DeepSeek V3"
+        },
+        {
+          "id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+          "label": "Llama 3.3 70B Instruct Turbo"
+        },
+        {
+          "id": "NousResearch/Hermes-3-Llama-3.1-405B",
+          "label": "Hermes 3 Llama 3.1 405B"
+        },
+        {
+          "id": "Qwen/Qwen2.5-72B-Instruct",
+          "label": "Qwen2.5 72B Instruct"
+        },
+        {
+          "id": "Sao10K/L3.1-70B-Euryale-v2.2",
+          "label": "L3.1 70B Euryale V2.2"
+        },
+        {
+          "id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "label": "Mistral Nemo Instruct 2407"
+        },
+        {
+          "id": "Gryphe/MythoMax-L2-13b",
+          "label": "MythoMax L2 13b"
+        }
+      ],
+      "models_total": 101
+    },
+    {
+      "id": "gmi",
+      "display_name": "GMI Cloud",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "zai-org/GLM-5.1-FP8",
+          "label": "GLM 5.1 FP8"
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.2",
+          "label": "DeepSeek V3.2"
+        },
+        {
+          "id": "moonshotai/Kimi-K2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "openai/gpt-5.4",
+          "label": "GPT 5.4"
+        }
+      ],
+      "models_total": 7
+    },
+    {
+      "id": "huggingface",
+      "display_name": "HuggingFace",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "kilocode",
+      "display_name": "kilocode",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "~openai/gpt-latest",
+          "label": "GPT Latest"
+        },
+        {
+          "id": "~openai/gpt-mini-latest",
+          "label": "GPT Mini Latest"
+        },
+        {
+          "id": "cohere/command-r-08-2024",
+          "label": "Command R 08.2024"
+        },
+        {
+          "id": "cohere/command-r-plus-08-2024",
+          "label": "Command R Plus 08.2024"
+        },
+        {
+          "id": "cohere/north-mini-code:free",
+          "label": "North Mini Code Free"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "Nemotron 3 Ultra 550b A55b Free"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-30b-a3b",
+          "label": "Nemotron 3 Nano 30b A3b"
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "label": "Nemotron 3 Super 120b A12b"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "label": "Nemotron 3 Nano Omni 30b A3b Reasoning Free"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "label": "Nemotron 3 Ultra 550b A55b"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "label": "Nemotron 3.5 Lightning Free"
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b:free",
+          "label": "Nemotron 3 Super 120b A12b Free"
+        },
+        {
+          "id": "google/gemini-3.5-flash",
+          "label": "Gemini 3.5 Flash"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "label": "Gemini 2.5 Flash"
+        },
+        {
+          "id": "google/gemini-3.5-flash-lite",
+          "label": "Gemini 3.5 Flash Lite"
+        },
+        {
+          "id": "google/gemini-2.5-pro-preview",
+          "label": "Gemini 2.5 Pro Preview"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "google/gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it",
+          "label": "Gemma 4 26b A4b It"
+        },
+        {
+          "id": "google/gemma-3-27b-it",
+          "label": "Gemma 3 27b It"
+        },
+        {
+          "id": "google/gemini-3.6-flash",
+          "label": "Gemini 3.6 Flash"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite",
+          "label": "Gemini 3.1 Flash Lite"
+        },
+        {
+          "id": "google/gemma-3-12b-it",
+          "label": "Gemma 3 12b It"
+        },
+        {
+          "id": "google/gemma-4-31b-it",
+          "label": "Gemma 4 31b It"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "google/gemini-2.5-pro",
+          "label": "Gemini 2.5 Pro"
+        },
+        {
+          "id": "google/gemini-2.5-flash-lite",
+          "label": "Gemini 2.5 Flash Lite"
+        },
+        {
+          "id": "thinkingmachines/inkling-small",
+          "label": "Inkling Small"
+        },
+        {
+          "id": "thinkingmachines/inkling",
+          "label": "Inkling"
+        },
+        {
+          "id": "relace/relace-search",
+          "label": "Relace Search"
+        },
+        {
+          "id": "~deepseek/deepseek-v4-flash-latest",
+          "label": "DeepSeek V4 Flash Latest"
+        },
+        {
+          "id": "sakana/fugu-ultra",
+          "label": "Fugu Ultra"
+        },
+        {
+          "id": "sakana/sakana-namazu",
+          "label": "Sakana Namazu"
+        },
+        {
+          "id": "~google/gemini-flash-latest",
+          "label": "Gemini Flash Latest"
+        },
+        {
+          "id": "~google/gemini-pro-latest",
+          "label": "Gemini Pro Latest"
+        },
+        {
+          "id": "qwen/qwen3.5-flash-02-23",
+          "label": "Qwen3.5 Flash 02.23"
+        },
+        {
+          "id": "qwen/qwen3.7-flash",
+          "label": "Qwen3.7 Flash"
+        },
+        {
+          "id": "qwen/qwen3.7-plus",
+          "label": "Qwen3.7 Plus"
+        },
+        {
+          "id": "qwen/qwen3-32b",
+          "label": "Qwen3 32b"
+        },
+        {
+          "id": "qwen/qwen3.6-35b-a3b",
+          "label": "Qwen3.6 35b A3b"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b",
+          "label": "Qwen3 30b A3b"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b-thinking-2507",
+          "label": "Qwen3 235b A22b Thinking 2507"
+        },
+        {
+          "id": "qwen/qwen3-vl-30b-a3b-thinking",
+          "label": "Qwen3 Vl 30b A3b Thinking"
+        },
+        {
+          "id": "qwen/qwen3-coder-30b-a3b-instruct",
+          "label": "Qwen3 Coder 30b A3b Instruct"
+        },
+        {
+          "id": "qwen/qwen3.5-plus-02-15",
+          "label": "Qwen3.5 Plus 02.15"
+        },
+        {
+          "id": "qwen/qwen3.5-27b",
+          "label": "Qwen3.5 27b"
+        },
+        {
+          "id": "qwen/qwen3.7-max",
+          "label": "Qwen3.7 Max"
+        },
+        {
+          "id": "qwen/qwen3-next-80b-a3b-thinking",
+          "label": "Qwen3 Next 80b A3b Thinking"
+        },
+        {
+          "id": "qwen/qwen3.5-9b",
+          "label": "Qwen3.5 9b"
+        },
+        {
+          "id": "qwen/qwen3.6-27b",
+          "label": "Qwen3.6 27b"
+        },
+        {
+          "id": "qwen/qwen3.5-35b-a3b",
+          "label": "Qwen3.5 35b A3b"
+        },
+        {
+          "id": "qwen/qwen-2.5-7b-instruct",
+          "label": "Qwen 2.5 7b Instruct"
+        },
+        {
+          "id": "qwen/qwen3-14b",
+          "label": "Qwen3 14b"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b",
+          "label": "Qwen3 235b A22b"
+        },
+        {
+          "id": "qwen/qwen3-max",
+          "label": "Qwen3 Max"
+        },
+        {
+          "id": "qwen/qwen3-vl-8b-instruct",
+          "label": "Qwen3 Vl 8b Instruct"
+        },
+        {
+          "id": "qwen/qwen3-8b",
+          "label": "Qwen3 8b"
+        },
+        {
+          "id": "qwen/qwen3-coder-plus",
+          "label": "Qwen3 Coder Plus"
+        },
+        {
+          "id": "qwen/qwen3.8-max",
+          "label": "Qwen3.8 Max"
+        },
+        {
+          "id": "qwen/qwen3-coder-flash",
+          "label": "Qwen3 Coder Flash"
+        },
+        {
+          "id": "qwen/qwen3-vl-235b-a22b-instruct",
+          "label": "Qwen3 Vl 235b A22b Instruct"
+        },
+        {
+          "id": "qwen/qwen3-vl-32b-instruct",
+          "label": "Qwen3 Vl 32b Instruct"
+        },
+        {
+          "id": "qwen/qwen-2.5-72b-instruct",
+          "label": "Qwen 2.5 72b Instruct"
+        },
+        {
+          "id": "qwen/qwen-plus-2025-07-28:thinking",
+          "label": "Qwen Plus 2025.07 28 Thinking"
+        },
+        {
+          "id": "qwen/qwen-plus",
+          "label": "Qwen Plus"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b-thinking-2507",
+          "label": "Qwen3 30b A3b Thinking 2507"
+        },
+        {
+          "id": "qwen/qwen3-vl-8b-thinking",
+          "label": "Qwen3 Vl 8b Thinking"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b-2507",
+          "label": "Qwen3 235b A22b 2507"
+        },
+        {
+          "id": "qwen/qwen3.6-flash",
+          "label": "Qwen3.6 Flash"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b-instruct-2507",
+          "label": "Qwen3 30b A3b Instruct 2507"
+        },
+        {
+          "id": "qwen/qwen3-vl-30b-a3b-instruct",
+          "label": "Qwen3 Vl 30b A3b Instruct"
+        },
+        {
+          "id": "qwen/qwen3.5-397b-a17b",
+          "label": "Qwen3.5 397b A17b"
+        },
+        {
+          "id": "qwen/qwen3-vl-235b-a22b-thinking",
+          "label": "Qwen3 Vl 235b A22b Thinking"
+        },
+        {
+          "id": "qwen/qwen3.6-max-preview",
+          "label": "Qwen3.6 Max Preview"
+        },
+        {
+          "id": "qwen/qwen3-max-thinking",
+          "label": "Qwen3 Max Thinking"
+        },
+        {
+          "id": "qwen/qwen3-coder",
+          "label": "Qwen3 Coder"
+        },
+        {
+          "id": "qwen/qwen3-coder-next",
+          "label": "Qwen3 Coder Next"
+        },
+        {
+          "id": "qwen/qwen3.6-plus",
+          "label": "Qwen3.6 Plus"
+        },
+        {
+          "id": "qwen/qwen3.5-122b-a10b",
+          "label": "Qwen3.5 122b A10b"
+        },
+        {
+          "id": "qwen/qwen3.5-plus-20260420",
+          "label": "Qwen3.5 Plus"
+        },
+        {
+          "id": "qwen/qwen-plus-2025-07-28",
+          "label": "Qwen Plus 2025.07 28"
+        },
+        {
+          "id": "qwen/qwen3-next-80b-a3b-instruct",
+          "label": "Qwen3 Next 80b A3b Instruct"
+        },
+        {
+          "id": "stealth/claude-sonnet-4.6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "stealth/gpt-5.6-sol",
+          "label": "GPT 5.6 Sol"
+        },
+        {
+          "id": "stealth/claude-opus-4.7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "stealth/claude-opus-4.8",
+          "label": "Claude Opus 4.8"
+        },
+        {
+          "id": "stealth/qwen3.6-plus",
+          "label": "Qwen3.6 Plus"
+        },
+        {
+          "id": "stealth/claude-opus-4.6",
+          "label": "Claude Opus 4.6"
+        },
+        {
+          "id": "inception/mercury-2",
+          "label": "Mercury 2"
+        },
+        {
+          "id": "rekaai/reka-edge",
+          "label": "Reka Edge"
+        },
+        {
+          "id": "tencent/hy3",
+          "label": "Hy3"
+        },
+        {
+          "id": "tencent/hy3-preview",
+          "label": "Hy3 Preview"
+        },
+        {
+          "id": "tencent/hy3:free",
+          "label": "Hy3 Free"
+        },
+        {
+          "id": "upstage/solar-pro-3",
+          "label": "Solar Pro 3"
+        },
+        {
+          "id": "upstage/solar-pro4",
+          "label": "Solar Pro4"
+        },
+        {
+          "id": "~x-ai/grok-latest",
+          "label": "Grok Latest"
+        },
+        {
+          "id": "mistralai/mistral-large",
+          "label": "Mistral Large"
+        },
+        {
+          "id": "mistralai/ministral-8b-2512",
+          "label": "Ministral 8b 2512"
+        },
+        {
+          "id": "mistralai/ministral-14b-2512",
+          "label": "Ministral 14b 2512"
+        },
+        {
+          "id": "mistralai/ministral-3b-2512",
+          "label": "Ministral 3b 2512"
+        },
+        {
+          "id": "mistralai/mistral-large-2407",
+          "label": "Mistral Large 2407"
+        },
+        {
+          "id": "mistralai/mistral-medium-3.1",
+          "label": "Mistral Medium 3.1"
+        },
+        {
+          "id": "mistralai/mistral-nemo",
+          "label": "Mistral Nemo"
+        },
+        {
+          "id": "mistralai/mistral-saba",
+          "label": "Mistral Saba"
+        },
+        {
+          "id": "mistralai/mistral-small-2603",
+          "label": "Mistral Small 2603"
+        },
+        {
+          "id": "mistralai/codestral-2508",
+          "label": "Codestral 2508"
+        },
+        {
+          "id": "mistralai/mixtral-8x22b-instruct",
+          "label": "Mixtral 8x22b Instruct"
+        },
+        {
+          "id": "mistralai/voxtral-small-24b-2507",
+          "label": "Voxtral Small 24b 2507"
+        },
+        {
+          "id": "mistralai/mistral-small-3.2-24b-instruct",
+          "label": "Mistral Small 3.2 24b Instruct"
+        },
+        {
+          "id": "mistralai/mistral-medium-3-5",
+          "label": "Mistral Medium 3.5"
+        },
+        {
+          "id": "mistralai/mistral-medium-3",
+          "label": "Mistral Medium 3"
+        },
+        {
+          "id": "mistralai/mistral-large-2512",
+          "label": "Mistral Large 2512"
+        },
+        {
+          "id": "nex-agi/nex-n2-mini",
+          "label": "Nex N2 Mini"
+        },
+        {
+          "id": "nex-agi/nex-n2-pro",
+          "label": "Nex N2 Pro"
+        },
+        {
+          "id": "thedrummer/unslopnemo-12b",
+          "label": "Unslopnemo 12b"
+        },
+        {
+          "id": "meta/muse-glimmer-30b",
+          "label": "Muse Glimmer 30b"
+        },
+        {
+          "id": "meta/muse-spark-1.1",
+          "label": "Muse Spark 1.1"
+        },
+        {
+          "id": "meta/muse-spark-1.2",
+          "label": "Muse Spark 1.2"
+        },
+        {
+          "id": "inclusionai/ling-3.0-tiny:free",
+          "label": "Ling 3.0 Tiny Free"
+        },
+        {
+          "id": "inclusionai/ling-3.0-flash",
+          "label": "Ling 3.0 Flash"
+        },
+        {
+          "id": "inclusionai/ring-2.6-1t",
+          "label": "Ring 2.6 1t"
+        },
+        {
+          "id": "inclusionai/ling-2.6-1t",
+          "label": "Ling 2.6 1t"
+        },
+        {
+          "id": "inclusionai/ling-2.6-flash",
+          "label": "Ling 2.6 Flash"
+        },
+        {
+          "id": "meituan/longcat-2.0",
+          "label": "Longcat 2.0"
+        },
+        {
+          "id": "ai21/jamba-large-1.7",
+          "label": "Jamba Large 1.7"
+        },
+        {
+          "id": "poolside/laguna-xs-2.1",
+          "label": "Laguna Xs 2.1"
+        },
+        {
+          "id": "poolside/laguna-s-2.1",
+          "label": "Laguna S 2.1"
+        },
+        {
+          "id": "poolside/laguna-s-2.1:free",
+          "label": "Laguna S 2.1 Free"
+        },
+        {
+          "id": "poolside/laguna-xs-2.1:free",
+          "label": "Laguna Xs 2.1 Free"
+        },
+        {
+          "id": "minimax/minimax-m2.7",
+          "label": "Minimax M2.7"
+        },
+        {
+          "id": "minimax/minimax-m3",
+          "label": "Minimax M3"
+        },
+        {
+          "id": "minimax/minimax-m1",
+          "label": "Minimax M1"
+        },
+        {
+          "id": "minimax/minimax-m2.5",
+          "label": "Minimax M2.5"
+        },
+        {
+          "id": "minimax/minimax-m2",
+          "label": "Minimax M2"
+        },
+        {
+          "id": "minimax/minimax-m2.1",
+          "label": "Minimax M2.1"
+        },
+        {
+          "id": "deepseek/deepseek-v3.2-exp",
+          "label": "DeepSeek V3.2 Exp"
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro:discounted",
+          "label": "DeepSeek V4 Pro Discounted"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash",
+          "label": "DeepSeek V4 Flash"
+        },
+        {
+          "id": "deepseek/deepseek-chat-v3-0324",
+          "label": "DeepSeek Chat V3 0324"
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro",
+          "label": "DeepSeek V4 Pro"
+        },
+        {
+          "id": "deepseek/deepseek-r1-0528",
+          "label": "DeepSeek R1 0528"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-0731",
+          "label": "DeepSeek V4 Flash 0731"
+        },
+        {
+          "id": "deepseek/deepseek-v3.2",
+          "label": "DeepSeek V3.2"
+        },
+        {
+          "id": "deepseek/deepseek-r1",
+          "label": "DeepSeek R1"
+        },
+        {
+          "id": "deepseek/deepseek-chat",
+          "label": "DeepSeek Chat"
+        },
+        {
+          "id": "deepseek/deepseek-v3.1-terminus",
+          "label": "DeepSeek V3.1 Terminus"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash:discounted",
+          "label": "DeepSeek V4 Flash Discounted"
+        },
+        {
+          "id": "deepseek/deepseek-chat-v3.1",
+          "label": "DeepSeek Chat V3.1"
+        },
+        {
+          "id": "amazon/nova-premier-v1",
+          "label": "Nova Premier V1"
+        },
+        {
+          "id": "amazon/nova-2-lite-v1",
+          "label": "Nova 2 Lite V1"
+        },
+        {
+          "id": "amazon/nova-pro-v1",
+          "label": "Nova Pro V1"
+        },
+        {
+          "id": "amazon/nova-micro-v1",
+          "label": "Nova Micro V1"
+        },
+        {
+          "id": "amazon/nova-lite-v1",
+          "label": "Nova Lite V1"
+        },
+        {
+          "id": "~moonshotai/kimi-latest",
+          "label": "Kimi Latest"
+        },
+        {
+          "id": "ibm-granite/granite-4.1-8b",
+          "label": "Granite 4.1 8b"
+        },
+        {
+          "id": "x-ai/grok-4.3",
+          "label": "Grok 4.3"
+        },
+        {
+          "id": "x-ai/grok-4.5",
+          "label": "Grok 4.5"
+        },
+        {
+          "id": "x-ai/grok-build-0.1",
+          "label": "Grok Build 0.1"
+        },
+        {
+          "id": "x-ai/grok-4.20",
+          "label": "Grok 4.20"
+        },
+        {
+          "id": "kwaipilot/kat-coder-pro-v2",
+          "label": "Kat Coder Pro V2"
+        },
+        {
+          "id": "kwaipilot/kat-coder-pro-v2.5",
+          "label": "Kat Coder Pro V2.5"
+        },
+        {
+          "id": "kwaipilot/kat-coder-air-v2.5",
+          "label": "Kat Coder Air V2.5"
+        },
+        {
+          "id": "sao10k/l3.1-euryale-70b",
+          "label": "L3.1 Euryale 70b"
+        },
+        {
+          "id": "openrouter/free",
+          "label": "Free"
+        },
+        {
+          "id": "openrouter/auto",
+          "label": "Auto"
+        },
+        {
+          "id": "aion-labs/aion-2.0",
+          "label": "Aion 2.0"
+        },
+        {
+          "id": "aion-labs/aion-3.0-mini",
+          "label": "Aion 3.0 Mini"
+        },
+        {
+          "id": "aion-labs/aion-3.0",
+          "label": "Aion 3.0"
+        },
+        {
+          "id": "xiaomi/mimo-v2.5",
+          "label": "Mimo V2.5"
+        },
+        {
+          "id": "xiaomi/mimo-v2.5-pro",
+          "label": "Mimo V2.5 Pro"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "anthropic/claude-fable-5",
+          "label": "Claude Fable 5"
+        },
+        {
+          "id": "anthropic/claude-opus-4.8-fast",
+          "label": "Claude Opus 4.8 Fast"
+        },
+        {
+          "id": "anthropic/claude-opus-4.1",
+          "label": "Claude Opus 4.1"
+        },
+        {
+          "id": "anthropic/claude-opus-4.5",
+          "label": "Claude Opus 4.5"
+        },
+        {
+          "id": "anthropic/claude-opus-4.7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.5",
+          "label": "Claude Sonnet 4.5"
+        },
+        {
+          "id": "anthropic/claude-3-haiku",
+          "label": "Claude 3 Haiku"
+        },
+        {
+          "id": "anthropic/claude-opus-5-fast",
+          "label": "Claude Opus 5 Fast"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "label": "Claude Sonnet 4"
+        },
+        {
+          "id": "anthropic/claude-haiku-4.5",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "anthropic/claude-opus-4",
+          "label": "Claude Opus 4"
+        },
+        {
+          "id": "anthropic/claude-opus-4.8",
+          "label": "Claude Opus 4.8"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "anthropic/claude-opus-5",
+          "label": "Claude Opus 5"
+        },
+        {
+          "id": "anthropic/claude-opus-4.6",
+          "label": "Claude Opus 4.6"
+        },
+        {
+          "id": "anthropic/claude-opus-4.7-fast",
+          "label": "Claude Opus 4.7 Fast"
+        },
+        {
+          "id": "liquid/lfm-2.5-2.6b:free",
+          "label": "Lfm 2.5 2.6b Free"
+        },
+        {
+          "id": "~anthropic/claude-sonnet-latest",
+          "label": "Claude Sonnet Latest"
+        },
+        {
+          "id": "~anthropic/claude-opus-latest",
+          "label": "Claude Opus Latest"
+        },
+        {
+          "id": "~anthropic/claude-haiku-latest",
+          "label": "Claude Haiku Latest"
+        },
+        {
+          "id": "~anthropic/claude-fable-latest",
+          "label": "Claude Fable Latest"
+        },
+        {
+          "id": "z-ai/glm-4.6v",
+          "label": "GLM 4.6v"
+        },
+        {
+          "id": "z-ai/glm-5",
+          "label": "GLM 5"
+        },
+        {
+          "id": "z-ai/glm-4.5-air",
+          "label": "GLM 4.5 Air"
+        },
+        {
+          "id": "z-ai/glm-5.1",
+          "label": "GLM 5.1"
+        },
+        {
+          "id": "z-ai/glm-4.7-flash",
+          "label": "GLM 4.7 Flash"
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "label": "GLM 5.2"
+        },
+        {
+          "id": "z-ai/glm-4.6",
+          "label": "GLM 4.6"
+        },
+        {
+          "id": "z-ai/glm-4.5",
+          "label": "GLM 4.5"
+        },
+        {
+          "id": "z-ai/glm-4.5v",
+          "label": "GLM 4.5v"
+        },
+        {
+          "id": "z-ai/glm-4.7",
+          "label": "GLM 4.7"
+        },
+        {
+          "id": "z-ai/glm-5-turbo",
+          "label": "GLM 5 Turbo"
+        },
+        {
+          "id": "z-ai/glm-5v-turbo",
+          "label": "GLM 5v Turbo"
+        },
+        {
+          "id": "moonshotai/kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "moonshotai/kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "moonshotai/kimi-k2.7-code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "id": "moonshotai/kimi-k2",
+          "label": "Kimi K2"
+        },
+        {
+          "id": "moonshotai/kimi-k2-thinking",
+          "label": "Kimi K2 Thinking"
+        },
+        {
+          "id": "moonshotai/kimi-k3",
+          "label": "Kimi K3"
+        },
+        {
+          "id": "moonshotai/kimi-k2-0905",
+          "label": "Kimi K2 0905"
+        },
+        {
+          "id": "openai/gpt-5.1-codex-mini",
+          "label": "GPT 5.1 Codex Mini"
+        },
+        {
+          "id": "openai/gpt-chat-latest",
+          "label": "GPT Chat Latest"
+        },
+        {
+          "id": "openai/gpt-5.2-pro",
+          "label": "GPT 5.2 Pro"
+        },
+        {
+          "id": "openai/gpt-5.5-pro",
+          "label": "GPT 5.5 Pro"
+        },
+        {
+          "id": "openai/gpt-4.1-mini",
+          "label": "GPT 4.1 Mini"
+        },
+        {
+          "id": "openai/gpt-4o",
+          "label": "GPT 4o"
+        },
+        {
+          "id": "openai/gpt-5.4-pro",
+          "label": "GPT 5.4 Pro"
+        },
+        {
+          "id": "openai/gpt-audio-mini",
+          "label": "GPT Audio Mini"
+        },
+        {
+          "id": "openai/gpt-5.6-sol",
+          "label": "GPT 5.6 Sol"
+        },
+        {
+          "id": "openai/o3-mini-high",
+          "label": "O3 Mini High"
+        },
+        {
+          "id": "openai/gpt-4o-mini-2024-07-18",
+          "label": "GPT 4o Mini 2024.07 18"
+        },
+        {
+          "id": "openai/gpt-4.1-nano",
+          "label": "GPT 4.1 Nano"
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "label": "GPT Oss 20b"
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "label": "GPT Oss Safeguard 20b"
+        },
+        {
+          "id": "openai/o3-mini",
+          "label": "O3 Mini"
+        },
+        {
+          "id": "openai/gpt-5.6-sol-pro",
+          "label": "GPT 5.6 Sol Pro"
+        },
+        {
+          "id": "openai/gpt-5.5",
+          "label": "GPT 5.5"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-0613",
+          "label": "GPT 3.5 Turbo 0613"
+        },
+        {
+          "id": "openai/o3-pro",
+          "label": "O3 Pro"
+        },
+        {
+          "id": "openai/gpt-4o-mini",
+          "label": "GPT 4o Mini"
+        },
+        {
+          "id": "openai/gpt-5",
+          "label": "GPT 5"
+        },
+        {
+          "id": "openai/gpt-audio",
+          "label": "GPT Audio"
+        },
+        {
+          "id": "openai/o4-mini-high",
+          "label": "O4 Mini High"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo",
+          "label": "GPT 3.5 Turbo"
+        },
+        {
+          "id": "openai/gpt-4o-2024-05-13",
+          "label": "GPT 4o 2024.05 13"
+        },
+        {
+          "id": "openai/gpt-4o-2024-11-20",
+          "label": "GPT 4o 2024.11 20"
+        },
+        {
+          "id": "openai/gpt-5.4",
+          "label": "GPT 5.4"
+        },
+        {
+          "id": "openai/gpt-5.6-luna-pro",
+          "label": "GPT 5.6 Luna Pro"
+        },
+        {
+          "id": "openai/gpt-5.2-chat",
+          "label": "GPT 5.2 Chat"
+        },
+        {
+          "id": "openai/gpt-5.2-codex",
+          "label": "GPT 5.2 Codex"
+        },
+        {
+          "id": "openai/gpt-5.4-nano",
+          "label": "GPT 5.4 Nano"
+        },
+        {
+          "id": "openai/gpt-5-pro",
+          "label": "GPT 5 Pro"
+        },
+        {
+          "id": "openai/gpt-5.4-mini",
+          "label": "GPT 5.4 Mini"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "GPT Oss 120b"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-16k",
+          "label": "GPT 3.5 Turbo 16k"
+        },
+        {
+          "id": "openai/o1",
+          "label": "O1"
+        },
+        {
+          "id": "openai/gpt-5.6-luna",
+          "label": "GPT 5.6 Luna"
+        },
+        {
+          "id": "openai/gpt-5.2",
+          "label": "GPT 5.2"
+        },
+        {
+          "id": "openai/gpt-5.3-codex",
+          "label": "GPT 5.3 Codex"
+        },
+        {
+          "id": "openai/gpt-5-mini",
+          "label": "GPT 5 Mini"
+        },
+        {
+          "id": "openai/gpt-5.1",
+          "label": "GPT 5.1"
+        },
+        {
+          "id": "openai/gpt-4-turbo-preview",
+          "label": "GPT 4 Turbo Preview"
+        },
+        {
+          "id": "openai/gpt-4-turbo",
+          "label": "GPT 4 Turbo"
+        },
+        {
+          "id": "openai/gpt-4o-2024-08-06",
+          "label": "GPT 4o 2024.08 06"
+        },
+        {
+          "id": "openai/gpt-5.1-codex",
+          "label": "GPT 5.1 Codex"
+        },
+        {
+          "id": "openai/gpt-5-nano",
+          "label": "GPT 5 Nano"
+        },
+        {
+          "id": "openai/o3",
+          "label": "O3"
+        },
+        {
+          "id": "openai/gpt-5.6-terra",
+          "label": "GPT 5.6 Terra"
+        },
+        {
+          "id": "openai/gpt-5.6-terra-pro",
+          "label": "GPT 5.6 Terra Pro"
+        },
+        {
+          "id": "openai/gpt-4.1",
+          "label": "GPT 4.1"
+        },
+        {
+          "id": "openai/o4-mini",
+          "label": "O4 Mini"
+        },
+        {
+          "id": "openai/gpt-5.1-codex-max",
+          "label": "GPT 5.1 Codex Max"
+        },
+        {
+          "id": "openai/gpt-4",
+          "label": "GPT 4"
+        },
+        {
+          "id": "meta-llama/llama-3.1-70b-instruct",
+          "label": "Llama 3.1 70b Instruct"
+        },
+        {
+          "id": "meta-llama/llama-3.3-70b-instruct",
+          "label": "Llama 3.3 70b Instruct"
+        },
+        {
+          "id": "meta-llama/llama-4-maverick",
+          "label": "Llama 4 Maverick"
+        },
+        {
+          "id": "meta-llama/llama-4-scout",
+          "label": "Llama 4 Scout"
+        },
+        {
+          "id": "meta-llama/llama-3.1-8b-instruct",
+          "label": "Llama 3.1 8b Instruct"
+        },
+        {
+          "id": "arcee-ai/virtuoso-large",
+          "label": "Virtuoso Large"
+        },
+        {
+          "id": "arcee-ai/trinity-large-thinking",
+          "label": "Trinity Large Thinking"
+        },
+        {
+          "id": "bytedance-seed/seed-1.6",
+          "label": "Seed 1.6"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-mini",
+          "label": "Seed 2.0 Mini"
+        },
+        {
+          "id": "bytedance-seed/seed-1.6-flash",
+          "label": "Seed 1.6 Flash"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-lite",
+          "label": "Seed 2.0 Lite"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-code",
+          "label": "Seed 2.0 Code"
+        },
+        {
+          "id": "kilo-auto/balanced",
+          "label": "Balanced"
+        },
+        {
+          "id": "kilo-auto/small",
+          "label": "Small"
+        },
+        {
+          "id": "kilo-auto/free",
+          "label": "Free"
+        },
+        {
+          "id": "kilo-auto/frontier",
+          "label": "Frontier"
+        },
+        {
+          "id": "kilo-auto/efficient",
+          "label": "Efficient"
+        },
+        {
+          "id": "stepfun/step-3.7-flash:free",
+          "label": "Step 3.7 Flash Free"
+        },
+        {
+          "id": "stepfun/step-3.5-flash",
+          "label": "Step 3.5 Flash"
+        },
+        {
+          "id": "stepfun/step-3.7-flash",
+          "label": "Step 3.7 Flash"
+        },
+        {
+          "id": "google/gemini-3-pro-preview",
+          "label": "Gemini 3 Pro Preview"
+        }
+      ],
+      "models_total": 285
+    },
+    {
+      "id": "kimi-coding-cn",
+      "display_name": "kimi-coding-cn",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "kimi-k3",
+          "label": "Kimi K3"
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "id": "kimi-k2.7-code-highspeed",
+          "label": "Kimi K2.7 Code Highspeed"
+        },
+        {
+          "id": "kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "kimi-k2-thinking",
+          "label": "Kimi K2 Thinking"
+        },
+        {
+          "id": "kimi-k2-turbo-preview",
+          "label": "Kimi K2 Turbo Preview"
+        },
+        {
+          "id": "kimi-k2-0905-preview",
+          "label": "Kimi K2 0905 Preview"
+        }
+      ],
+      "models_total": 8
+    },
+    {
+      "id": "lmstudio",
+      "display_name": "LM Studio",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": true,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "meta",
+      "display_name": "Meta",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "muse-spark-1.2-contributor",
+          "label": "muse-spark-1.2-contributor"
+        }
+      ],
+      "models_total": 1
+    },
+    {
+      "id": "meta-llama",
+      "display_name": "Meta Llama",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "minimax",
+      "display_name": "MiniMax",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "MiniMax-M3",
+          "label": "MiniMax M3"
+        },
+        {
+          "id": "MiniMax-M2.7",
+          "label": "MiniMax M2.7"
+        },
+        {
+          "id": "MiniMax-M2.7-highspeed",
+          "label": "MiniMax M2.7 Highspeed"
+        },
+        {
+          "id": "MiniMax-M2.5",
+          "label": "MiniMax M2.5"
+        },
+        {
+          "id": "MiniMax-M2.1",
+          "label": "MiniMax M2.1"
+        },
+        {
+          "id": "MiniMax-M2",
+          "label": "MiniMax M2"
+        }
+      ],
+      "models_total": 6
+    },
+    {
+      "id": "minimax-cn",
+      "display_name": "MiniMax (China)",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "MiniMax-M3",
+          "label": "MiniMax M3"
+        },
+        {
+          "id": "MiniMax-M2.7",
+          "label": "MiniMax M2.7"
+        },
+        {
+          "id": "MiniMax-M2.5",
+          "label": "MiniMax M2.5"
+        },
+        {
+          "id": "MiniMax-M2.1",
+          "label": "MiniMax M2.1"
+        },
+        {
+          "id": "MiniMax-M2",
+          "label": "MiniMax M2"
+        }
+      ],
+      "models_total": 5
+    },
+    {
+      "id": "minimax-oauth",
+      "display_name": "MiniMax (OAuth)",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "MiniMax-M3",
+          "label": "MiniMax M3"
+        },
+        {
+          "id": "MiniMax-M2.7",
+          "label": "MiniMax M2.7"
+        },
+        {
+          "id": "MiniMax-M2.7-highspeed",
+          "label": "MiniMax M2.7 Highspeed"
+        }
+      ],
+      "models_total": 3
+    },
+    {
+      "id": "mistralai",
+      "display_name": "Mistral",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "mistral-large-latest",
+          "label": "Mistral Large"
+        },
+        {
+          "id": "mistral-small-latest",
+          "label": "Mistral Small"
+        }
+      ],
+      "models_total": 2
+    },
+    {
+      "id": "moa",
+      "display_name": "MoA",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "nous",
+      "display_name": "Nous Portal",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": true,
+      "key_source": "oauth",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "@nous:openai/gpt-5.4-mini",
+          "label": "GPT 5.4 Mini (via Nous)"
+        },
+        {
+          "id": "@nous:google/gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 PRO Preview (via Nous)"
+        },
+        {
+          "id": "@nous:anthropic/claude-fable-5",
+          "label": "Claude Fable 5 (via Nous)"
+        },
+        {
+          "id": "@nous:anthropic/claude-opus-5",
+          "label": "Claude Opus 5 (via Nous)"
+        },
+        {
+          "id": "@nous:anthropic/claude-opus-4.8",
+          "label": "Claude Opus 4.8 (via Nous)"
+        },
+        {
+          "id": "@nous:anthropic/claude-sonnet-5",
+          "label": "Claude Sonnet 5 (via Nous)"
+        },
+        {
+          "id": "@nous:anthropic/claude-haiku-4.5",
+          "label": "Claude Haiku 4.5 (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.6-sol",
+          "label": "GPT 5.6 SOL (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.6-sol-pro",
+          "label": "GPT 5.6 SOL PRO (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.6-terra",
+          "label": "GPT 5.6 Terra (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.6-terra-pro",
+          "label": "GPT 5.6 Terra PRO (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.6-luna",
+          "label": "GPT 5.6 Luna (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.6-luna-pro",
+          "label": "GPT 5.6 Luna PRO (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.5",
+          "label": "GPT 5.5 (via Nous)"
+        },
+        {
+          "id": "@nous:openai/gpt-5.5-pro",
+          "label": "GPT 5.5 PRO (via Nous)"
+        },
+        {
+          "id": "@nous:google/gemini-3.6-flash",
+          "label": "Gemini 3.6 Flash (via Nous)"
+        },
+        {
+          "id": "@nous:deepseek/deepseek-v4-pro",
+          "label": "Deepseek V4 PRO (via Nous)"
+        },
+        {
+          "id": "@nous:deepseek/deepseek-v4-flash",
+          "label": "Deepseek V4 Flash (via Nous)"
+        },
+        {
+          "id": "@nous:deepseek/deepseek-v4-flash-0731",
+          "label": "Deepseek V4 Flash 0731 (via Nous)"
+        },
+        {
+          "id": "@nous:qwen/qwen3.8-max",
+          "label": "Qwen3.8 MAX (via Nous)"
+        },
+        {
+          "id": "@nous:moonshotai/kimi-k3",
+          "label": "Kimi K3 (via Nous)"
+        },
+        {
+          "id": "@nous:minimax/minimax-m3",
+          "label": "MiniMax M3 (via Nous)"
+        },
+        {
+          "id": "@nous:z-ai/glm-5.2",
+          "label": "GLM 5.2 (via Nous)"
+        },
+        {
+          "id": "@nous:z-ai/glm-5.1",
+          "label": "GLM 5.1 (via Nous)"
+        },
+        {
+          "id": "@nous:xiaomi/mimo-v2.5-pro",
+          "label": "Mimo V2.5 PRO (via Nous)"
+        },
+        {
+          "id": "@nous:tencent/hy3",
+          "label": "Hy3 (via Nous)"
+        },
+        {
+          "id": "@nous:stepfun/step-3.7-flash",
+          "label": "Step 3.7 Flash (via Nous)"
+        },
+        {
+          "id": "@nous:nvidia/nemotron-3-super-120b-a12b",
+          "label": "Nemotron 3 Super 120B A12b (via Nous)"
+        },
+        {
+          "id": "@nous:sakana/fugu-ultra",
+          "label": "Fugu Ultra (via Nous)"
+        }
+      ],
+      "models_total": 30
+    },
+    {
+      "id": "novita",
+      "display_name": "NovitaAI",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "moonshotai/kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "minimax/minimax-m2.7",
+          "label": "Minimax M2.7"
+        },
+        {
+          "id": "zai-org/glm-5",
+          "label": "GLM 5"
+        },
+        {
+          "id": "deepseek/deepseek-v3-0324",
+          "label": "DeepSeek V3 0324"
+        },
+        {
+          "id": "deepseek/deepseek-r1-0528",
+          "label": "DeepSeek R1 0528"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b-fp8",
+          "label": "Qwen3 235b A22b Fp8"
+        }
+      ],
+      "models_total": 6
+    },
+    {
+      "id": "nvidia",
+      "display_name": "NVIDIA NIM",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "label": "Nemotron 3 Super 120B"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-30b-a3b",
+          "label": "Nemotron 3 Nano 30B"
+        },
+        {
+          "id": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+          "label": "Llama 3.3 Nemotron Super 49B"
+        },
+        {
+          "id": "qwen/qwen3-next-80b-a3b-instruct",
+          "label": "Qwen3 Next 80B"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "label": "Nemotron 3 Ultra 550b A55b"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "label": "Nemotron 3 Nano Omni 30b A3b Reasoning"
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "label": "GLM 5.2"
+        },
+        {
+          "id": "moonshotai/kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "minimaxai/minimax-m3",
+          "label": "Minimax M3"
+        }
+      ],
+      "models_total": 9
+    },
+    {
+      "id": "ollama",
+      "display_name": "Ollama",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": true,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "ollama-cloud",
+      "display_name": "Ollama Cloud",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "openai",
+      "display_name": "OpenAI",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "gpt-5.5",
+          "label": "GPT-5.5"
+        },
+        {
+          "id": "gpt-5.5-mini",
+          "label": "GPT-5.5 Mini"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "label": "GPT-5.4 Mini"
+        },
+        {
+          "id": "gpt-5.4",
+          "label": "GPT-5.4"
+        },
+        {
+          "id": "gpt-5-mini",
+          "label": "GPT 5 Mini"
+        },
+        {
+          "id": "gpt-5.3-codex",
+          "label": "GPT 5.3 Codex"
+        },
+        {
+          "id": "gpt-5.2-codex",
+          "label": "GPT 5.2 Codex"
+        },
+        {
+          "id": "gpt-4.1",
+          "label": "GPT 4.1"
+        },
+        {
+          "id": "gpt-4o",
+          "label": "GPT 4o"
+        },
+        {
+          "id": "gpt-4o-mini",
+          "label": "GPT 4o Mini"
+        }
+      ],
+      "models_total": 10
+    },
+    {
+      "id": "openai-api",
+      "display_name": "OpenAI API",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "gpt-5.5",
+          "label": "GPT-5.5"
+        },
+        {
+          "id": "gpt-5.5-mini",
+          "label": "GPT-5.5 Mini"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "label": "GPT-5.4 Mini"
+        },
+        {
+          "id": "gpt-5.4",
+          "label": "GPT-5.4"
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "label": "GPT 5.6 Sol"
+        },
+        {
+          "id": "gpt-5.6-sol-pro",
+          "label": "GPT 5.6 Sol Pro"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "label": "GPT 5.6 Terra"
+        },
+        {
+          "id": "gpt-5.6-terra-pro",
+          "label": "GPT 5.6 Terra Pro"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "label": "GPT 5.6 Luna"
+        },
+        {
+          "id": "gpt-5.6-luna-pro",
+          "label": "GPT 5.6 Luna Pro"
+        },
+        {
+          "id": "gpt-5.5-pro",
+          "label": "GPT 5.5 Pro"
+        },
+        {
+          "id": "gpt-5.4-nano",
+          "label": "GPT 5.4 Nano"
+        },
+        {
+          "id": "gpt-5-mini",
+          "label": "GPT 5 Mini"
+        },
+        {
+          "id": "gpt-5.3-codex",
+          "label": "GPT 5.3 Codex"
+        },
+        {
+          "id": "gpt-4.1",
+          "label": "GPT 4.1"
+        },
+        {
+          "id": "gpt-4o",
+          "label": "GPT 4o"
+        },
+        {
+          "id": "gpt-4o-mini",
+          "label": "GPT 4o Mini"
+        }
+      ],
+      "models_total": 17
+    },
+    {
+      "id": "opencode-go",
+      "display_name": "OpenCode Go",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "minimax-m3",
+          "label": "MiniMax M3"
+        },
+        {
+          "id": "minimax-m2.7",
+          "label": "MiniMax M2.7"
+        },
+        {
+          "id": "minimax-m2.5",
+          "label": "MiniMax M2.5"
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "id": "kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "glm-5.2",
+          "label": "GLM-5.2"
+        },
+        {
+          "id": "glm-5.1",
+          "label": "GLM-5.1"
+        },
+        {
+          "id": "glm-5",
+          "label": "GLM-5"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "label": "DeepSeek V4 Pro"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "label": "DeepSeek V4 Flash"
+        },
+        {
+          "id": "qwen3.7-max",
+          "label": "Qwen3.7 Max"
+        },
+        {
+          "id": "qwen3.7-plus",
+          "label": "Qwen3.7 Plus"
+        },
+        {
+          "id": "qwen3.6-plus",
+          "label": "Qwen3.6 Plus"
+        },
+        {
+          "id": "qwen3.5-plus",
+          "label": "Qwen3.5 Plus"
+        },
+        {
+          "id": "mimo-v2-pro",
+          "label": "MiMo V2 Pro"
+        },
+        {
+          "id": "mimo-v2-omni",
+          "label": "MiMo V2 Omni"
+        },
+        {
+          "id": "mimo-v2.5-pro",
+          "label": "MiMo V2.5 Pro"
+        },
+        {
+          "id": "mimo-v2.5",
+          "label": "MiMo V2.5"
+        },
+        {
+          "id": "kimi-k3",
+          "label": "Kimi K3"
+        }
+      ],
+      "models_total": 20
+    },
+    {
+      "id": "opencode-zen",
+      "display_name": "OpenCode Zen",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "gpt-5.4-pro",
+          "label": "GPT-5.4 Pro"
+        },
+        {
+          "id": "gpt-5.4",
+          "label": "GPT-5.4"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "label": "GPT-5.4 Mini"
+        },
+        {
+          "id": "gpt-5.4-nano",
+          "label": "GPT-5.4 Nano"
+        },
+        {
+          "id": "gpt-5.3-codex",
+          "label": "GPT-5.3 Codex"
+        },
+        {
+          "id": "gpt-5.3-codex-spark",
+          "label": "GPT-5.3 Codex Spark"
+        },
+        {
+          "id": "gpt-5.2",
+          "label": "GPT-5.2"
+        },
+        {
+          "id": "gpt-5.2-codex",
+          "label": "GPT-5.2 Codex"
+        },
+        {
+          "id": "gpt-5.1",
+          "label": "GPT-5.1"
+        },
+        {
+          "id": "gpt-5.1-codex",
+          "label": "GPT-5.1 Codex"
+        },
+        {
+          "id": "gpt-5.1-codex-max",
+          "label": "GPT-5.1 Codex Max"
+        },
+        {
+          "id": "gpt-5.1-codex-mini",
+          "label": "GPT-5.1 Codex Mini"
+        },
+        {
+          "id": "gpt-5",
+          "label": "GPT-5"
+        },
+        {
+          "id": "gpt-5-codex",
+          "label": "GPT-5 Codex"
+        },
+        {
+          "id": "gpt-5-nano",
+          "label": "GPT-5 Nano"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "label": "Claude Opus 4.7"
+        },
+        {
+          "id": "claude-opus-4-6",
+          "label": "Claude Opus 4.6"
+        },
+        {
+          "id": "claude-opus-4-5",
+          "label": "Claude Opus 4.5"
+        },
+        {
+          "id": "claude-opus-4-1",
+          "label": "Claude Opus 4.1"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "label": "Claude Sonnet 4.6"
+        },
+        {
+          "id": "claude-sonnet-4-5",
+          "label": "Claude Sonnet 4.5"
+        },
+        {
+          "id": "claude-sonnet-4",
+          "label": "Claude Sonnet 4"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "label": "Claude Haiku 4.5"
+        },
+        {
+          "id": "claude-3-5-haiku",
+          "label": "Claude 3.5 Haiku"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "label": "Gemini 2.5 Pro"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "label": "Gemini 2.5 Flash"
+        },
+        {
+          "id": "glm-5.1",
+          "label": "GLM-5.1"
+        },
+        {
+          "id": "glm-5",
+          "label": "GLM-5"
+        },
+        {
+          "id": "kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "minimax-m2.5",
+          "label": "MiniMax M2.5"
+        },
+        {
+          "id": "minimax-m2.5-free",
+          "label": "MiniMax M2.5 Free"
+        },
+        {
+          "id": "nemotron-3-super-free",
+          "label": "Nemotron 3 Super Free"
+        },
+        {
+          "id": "big-pickle",
+          "label": "Big Pickle"
+        },
+        {
+          "id": "kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "id": "gpt-5.5",
+          "label": "GPT 5.5"
+        },
+        {
+          "id": "gpt-5.5-pro",
+          "label": "GPT 5.5 Pro"
+        },
+        {
+          "id": "claude-fable-5",
+          "label": "Claude Fable 5"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "label": "Claude Sonnet 5"
+        },
+        {
+          "id": "claude-opus-4-8",
+          "label": "Claude Opus 4.8"
+        },
+        {
+          "id": "gemini-3.5-flash",
+          "label": "Gemini 3.5 Flash"
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "label": "Gemini 3.1 Pro"
+        },
+        {
+          "id": "gemini-3-flash",
+          "label": "Gemini 3 Flash"
+        },
+        {
+          "id": "minimax-m3",
+          "label": "Minimax M3"
+        },
+        {
+          "id": "minimax-m2.7",
+          "label": "Minimax M2.7"
+        },
+        {
+          "id": "glm-5.2",
+          "label": "GLM 5.2"
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "label": "DeepSeek V4 Pro"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "label": "DeepSeek V4 Flash"
+        },
+        {
+          "id": "deepseek-v4-flash-free",
+          "label": "DeepSeek V4 Flash Free"
+        },
+        {
+          "id": "qwen3.7-plus",
+          "label": "Qwen3.7 Plus"
+        },
+        {
+          "id": "qwen3.6-plus",
+          "label": "Qwen3.6 Plus"
+        },
+        {
+          "id": "qwen3.5-plus",
+          "label": "Qwen3.5 Plus"
+        },
+        {
+          "id": "grok-build-0.1",
+          "label": "Grok Build 0.1"
+        },
+        {
+          "id": "mimo-v2.5-free",
+          "label": "Mimo V2.5 Free"
+        },
+        {
+          "id": "north-mini-code-free",
+          "label": "North Mini Code Free"
+        },
+        {
+          "id": "nemotron-3-ultra-free",
+          "label": "Nemotron 3 Ultra Free"
+        }
+      ],
+      "models_total": 59
+    },
+    {
+      "id": "openrouter",
+      "display_name": "OpenRouter",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [],
+      "models_total": 0
+    },
+    {
+      "id": "qwen",
+      "display_name": "Qwen",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "qwen3-coder",
+          "label": "Qwen3 Coder"
+        },
+        {
+          "id": "qwen3.6-plus",
+          "label": "Qwen3.6 Plus"
+        },
+        {
+          "id": "qwen3.7-max",
+          "label": "Qwen3.7 Max"
+        },
+        {
+          "id": "qwen3.7-plus",
+          "label": "Qwen3.7 Plus"
+        },
+        {
+          "id": "kimi-k2.5",
+          "label": "Kimi K2.5"
+        },
+        {
+          "id": "qwen3.5-plus",
+          "label": "Qwen3.5 Plus"
+        },
+        {
+          "id": "qwen3-coder-plus",
+          "label": "Qwen3 Coder Plus"
+        },
+        {
+          "id": "qwen3-coder-next",
+          "label": "Qwen3 Coder Next"
+        },
+        {
+          "id": "glm-5",
+          "label": "GLM 5"
+        },
+        {
+          "id": "glm-4.7",
+          "label": "GLM 4.7"
+        },
+        {
+          "id": "MiniMax-M2.5",
+          "label": "MiniMax M2.5"
+        }
+      ],
+      "models_total": 11
+    },
+    {
+      "id": "stepfun",
+      "display_name": "stepfun",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "step-3.5-flash",
+          "label": "Step 3.5 Flash"
+        },
+        {
+          "id": "step-3.5-flash-2603",
+          "label": "Step 3.5 Flash 2603"
+        }
+      ],
+      "models_total": 2
+    },
+    {
+      "id": "studio",
+      "display_name": "Studio",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "qwopus",
+          "label": "qwopus"
+        }
+      ],
+      "models_total": 1
+    },
+    {
+      "id": "upstage",
+      "display_name": "Upstage Solar",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "solar-pro3",
+          "label": "Solar Pro3"
+        }
+      ],
+      "models_total": 1
+    },
+    {
+      "id": "vertex",
+      "display_name": "vertex",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "google/gemini-3.1-pro-preview",
+          "label": "Gemini 3.1 Pro Preview"
+        },
+        {
+          "id": "google/gemini-3-pro-preview",
+          "label": "Gemini 3 Pro Preview"
+        },
+        {
+          "id": "google/gemini-3.6-flash",
+          "label": "Gemini 3.6 Flash"
+        },
+        {
+          "id": "google/gemini-3.5-flash",
+          "label": "Gemini 3.5 Flash"
+        },
+        {
+          "id": "google/gemini-3.5-flash-lite",
+          "label": "Gemini 3.5 Flash Lite"
+        },
+        {
+          "id": "google/gemini-3-flash-preview",
+          "label": "Gemini 3 Flash Preview"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-preview",
+          "label": "Gemini 3.1 Flash Lite Preview"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite",
+          "label": "Gemini 3.1 Flash Lite"
+        }
+      ],
+      "models_total": 8
+    },
+    {
+      "id": "x-ai",
+      "display_name": "xAI",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "grok-4.20",
+          "label": "Grok 4.20"
+        },
+        {
+          "id": "grok-build-0.1",
+          "label": "Grok Build 0.1"
+        },
+        {
+          "id": "grok-composer-2.5-fast",
+          "label": "Grok Composer 2.5 Fast"
+        },
+        {
+          "id": "grok-4.20-0309-non-reasoning",
+          "label": "Grok 4.20 0309 Non Reasoning"
+        },
+        {
+          "id": "grok-4.20-0309-reasoning",
+          "label": "Grok 4.20 0309 Reasoning"
+        },
+        {
+          "id": "grok-4.20-multi-agent-0309",
+          "label": "Grok 4.20 Multi Agent 0309"
+        },
+        {
+          "id": "grok-4.3",
+          "label": "Grok 4.3"
+        },
+        {
+          "id": "grok-4.6",
+          "label": "Grok 4.6"
+        },
+        {
+          "id": "grok-imagine-image",
+          "label": "Grok Imagine Image"
+        },
+        {
+          "id": "grok-imagine-image-quality",
+          "label": "Grok Imagine Image Quality"
+        },
+        {
+          "id": "grok-imagine-video",
+          "label": "Grok Imagine Video"
+        },
+        {
+          "id": "grok-imagine-video-1.5",
+          "label": "Grok Imagine Video 1.5"
+        }
+      ],
+      "models_total": 12
+    },
+    {
+      "id": "xai",
+      "display_name": "xai",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": true,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "grok-build-0.1",
+          "label": "Grok Build 0.1"
+        },
+        {
+          "id": "grok-composer-2.5-fast",
+          "label": "Grok Composer 2.5 Fast"
+        },
+        {
+          "id": "grok-4.20-0309-non-reasoning",
+          "label": "Grok 4.20 0309 Non Reasoning"
+        },
+        {
+          "id": "grok-4.20-0309-reasoning",
+          "label": "Grok 4.20 0309 Reasoning"
+        },
+        {
+          "id": "grok-4.20-multi-agent-0309",
+          "label": "Grok 4.20 Multi Agent 0309"
+        },
+        {
+          "id": "grok-4.3",
+          "label": "Grok 4.3"
+        },
+        {
+          "id": "grok-4.6",
+          "label": "Grok 4.6"
+        },
+        {
+          "id": "grok-imagine-image",
+          "label": "Grok Imagine Image"
+        },
+        {
+          "id": "grok-imagine-image-quality",
+          "label": "Grok Imagine Image Quality"
+        },
+        {
+          "id": "grok-imagine-video",
+          "label": "Grok Imagine Video"
+        },
+        {
+          "id": "grok-imagine-video-1.5",
+          "label": "Grok Imagine Video 1.5"
+        }
+      ],
+      "models_total": 11
+    },
+    {
+      "id": "xai-oauth",
+      "display_name": "xAI",
+      "has_key": false,
+      "configurable": false,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": true,
+      "key_source": "oauth",
+      "auth_error": "xAI OAuth state is missing access_token. Re-authenticate with `hermes model`.",
+      "models": [
+        {
+          "id": "grok-build-0.1",
+          "label": "Grok Build 0.1"
+        },
+        {
+          "id": "grok-composer-2.5-fast",
+          "label": "Grok Composer 2.5 Fast"
+        },
+        {
+          "id": "grok-4.20-0309-non-reasoning",
+          "label": "Grok 4.20 0309 Non Reasoning"
+        },
+        {
+          "id": "grok-4.20-0309-reasoning",
+          "label": "Grok 4.20 0309 Reasoning"
+        },
+        {
+          "id": "grok-4.20-multi-agent-0309",
+          "label": "Grok 4.20 Multi Agent 0309"
+        },
+        {
+          "id": "grok-4.3",
+          "label": "Grok 4.3"
+        },
+        {
+          "id": "grok-4.6",
+          "label": "Grok 4.6"
+        },
+        {
+          "id": "grok-imagine-image",
+          "label": "Grok Imagine Image"
+        },
+        {
+          "id": "grok-imagine-image-quality",
+          "label": "Grok Imagine Image Quality"
+        },
+        {
+          "id": "grok-imagine-video",
+          "label": "Grok Imagine Video"
+        },
+        {
+          "id": "grok-imagine-video-1.5",
+          "label": "Grok Imagine Video 1.5"
+        },
+        {
+          "id": "grok-build-0.1",
+          "label": "grok-build-0.1"
+        },
+        {
+          "id": "grok-composer-2.5-fast",
+          "label": "grok-composer-2.5-fast"
+        },
+        {
+          "id": "grok-4.3",
+          "label": "grok-4.3"
+        },
+        {
+          "id": "grok-4.5",
+          "label": "grok-4.5"
+        }
+      ],
+      "models_total": 15
+    },
+    {
+      "id": "xiaomi",
+      "display_name": "Xiaomi",
+      "has_key": false,
+      "configurable": true,
+      "is_self_hosted": false,
+      "base_url": null,
+      "is_plugin_provider": false,
+      "is_oauth": false,
+      "key_source": "none",
+      "auth_error": null,
+      "models": [
+        {
+          "id": "mimo-v2.5-pro",
+          "label": "MiMo V2.5 Pro"
+        },
+        {
+          "id": "mimo-v2.5",
+          "label": "MiMo V2.5"
+        },
+        {
+          "id": "mimo-v2-pro",
+          "label": "MiMo V2 Pro"
+        },
+        {
+          "id": "mimo-v2-omni",
+          "label": "MiMo V2 Omni"
+        },
+        {
+          "id": "mimo-v2-flash",
+          "label": "MiMo V2 Flash"
+        }
+      ],
+      "models_total": 5
+    }
+  ],
+  "active_provider": "openai-codex"
+}

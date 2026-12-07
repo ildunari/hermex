@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+.q{position:relative;padding:14px 15px 12px;margin-bottom:10px;overflow:hidden}
+.q .spine{background:var(--red)}
+.q.warm .spine{background:var(--amber)}
+.q.cool .spine{background:var(--faint)}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.wait{font-size:12.5px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.warm .wait{color:#A76A05}.cool .wait{color:var(--dim)}
+.ask{font-size:15px;font-weight:600;color:var(--ink2);line-height:1.38;margin:6px 0 9px}
+.ask b{font-weight:750;color:var(--ink)}
+.acts{display:flex;gap:8px}.acts .btn{flex:1}
+.swipe{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;
+       padding:0 18px;font-size:12.5px;font-weight:800;letter-spacing:.04em;pointer-events:none}
+.rest{padding:11px 15px;display:flex;align-items:center;gap:11px;margin-bottom:8px}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1">Needs you</div>
+   <div class="sub"><b>3 blocked</b> · oldest waiting 14m · 9 running clean</div>
+ </div>
+ <div class="scroll">
+
+  <div class="card q">
+    <div class="spine"></div>
+    <div class="qtop">
+      <div class="meta">hermex <i class="dot"></i> claude-opus-5</div>
+      <div class="wait">waiting 14m</div>
+    </div>
+    <div class="ttl">Fix streaming reconnect</div>
+    <div class="ask">Approve <b>write</b> to <span style="font-family:'SF Mono',monospace;font-size:14px">StreamController.swift</span>? Rewrites the retry backoff.</div>
+    <div class="code">− retry(0.5)   + retry(backoff.next())</div>
+    <div class="acts" style="margin-top:11px">
+      <button class="btn o">Deny</button>
+      <button class="btn g">Approve</button>
+    </div>
+  </div>
+
+  <div class="card q warm">
+    <div class="spine"></div>
+    <div class="qtop">
+      <div class="meta">craft-hermes <i class="dot"></i> gpt-5.6-sol</div>
+      <div class="wait">waiting 6m</div>
+    </div>
+    <div class="ttl">Migrate settings store</div>
+    <div class="ask">Asked: should the legacy <b>v1 keys</b> be dropped after migration, or kept for one release?</div>
+    <div class="acts" style="margin-top:11px">
+      <button class="btn o">Keep</button>
+      <button class="btn p">Drop them</button>
+    </div>
+  </div>
+
+  <div class="card q cool" style="padding-bottom:15px">
+    <div class="spine"></div>
+    <div class="qtop">
+      <div class="meta">.hermes <i class="dot"></i> grok-4.6</div>
+      <div class="wait">waiting 2m</div>
+    </div>
+    <div class="ttl">Nightly skill audit</div>
+    <div class="ask" style="margin-bottom:9px">Approve <b>shell</b> — destructive</div>
+    <div class="code" style="background:#FBECE9;border-color:#F0D6D0;color:#93281A">rm -rf ~/.cache/skills/tmp</div>
+    <div class="acts" style="margin-top:11px">
+      <button class="btn o">Deny</button>
+      <button class="btn g">Approve</button>
+    </div>
+  </div>
+
+  <div class="sect" style="padding:14px 6px 8px"><span class="t">Running clean</span><span class="l"></span></div>
+
+  <div class="card rest">
+    <span class="pulse"></span>
+    <div style="flex:1;min-width:0">
+      <div class="ttl" style="font-size:15.5px">Inbox card redesign</div>
+      <div class="meta" style="margin-top:3px">editing SessionRowView.swift · 3m</div>
+    </div>
+    <div class="pill gray" style="background:#EDE8DF;color:#57534C">Stop</div>
+  </div>
+  <div class="card rest">
+    <span class="pulse"></span>
+    <div style="flex:1;min-width:0">
+      <div class="ttl" style="font-size:15.5px">Token counter drift</div>
+      <div class="meta" style="margin-top:3px">running tests · 41s</div>
+    </div>
+    <div class="pill gray" style="background:#EDE8DF;color:#57534C">Stop</div>
+  </div>
+ </div>
+ <div class="fabbar"></div>
+ <div class="fab">＋ Chat</div>
+ <div class="home"></div>
+</div>

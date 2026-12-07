@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "499FA020-5F6D-4E74-92B8-78F695899728",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "062DBD06-7DC6-499A-93C8-C771A645316E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "provider-editor_0_E4BA23E1-E9FD-414A-8A46-5D65CF025DE5.png",
+        "timestamp" : 1786561916.861
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "499FA020-5F6D-4E74-92B8-78F695899728",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "C5A426E7-9D3D-452D-8AED-4B5D3D8F6EB9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "provider-context-menu_0_20148A6C-2749-4100-BFEC-830DDC3940B7.png",
+        "timestamp" : 1786561913.912
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "499FA020-5F6D-4E74-92B8-78F695899728",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "3ECC4C4B-2DD4-4B94-9878-68A4E475F05E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "model-picker_0_973FFB6A-AFE9-43E1-9399-1039ADE22820.png",
+        "timestamp" : 1786561909.791
+      }
+    ],
+    "testIdentifier" : "ModelPickerUITests/testProviderLongPressOffersAppearanceEditor()",
+    "testIdentifierURL" : "test://com.apple.xcode/HermesMobile/HermesMobileUITests/ModelPickerUITests/testProviderLongPressOffersAppearanceEditor"
+  }
+]

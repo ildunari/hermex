@@ -1,0 +1,146 @@
+<!doctype html><meta charset="utf-8"><title>4 Workspace</title>
+<link rel="stylesheet" href="_op.css">
+<style>
+/* 4 - WORKSPACE. Grouped by repo, because that is how work is actually
+      organized. Group header carries the roll-up; rows below are compact
+      one-liners. Deepest density of the five. */
+.wg{padding:0 0 4px}
+.whd{display:flex;align-items:center;gap:9px;padding:13px 20px 7px 22px}
+.whd .nm{font-size:13px;font-weight:750;letter-spacing:-0.015em;color:var(--ink)}
+.whd .ct{font-size:11px;font-weight:650;color:var(--faint)}
+.whd .fill{flex:1}
+.whd .agg{font-size:11px;font-weight:650;color:var(--dim)}
+.whd .agg b{color:var(--ink2);font-weight:700}
+.whd .live{display:inline-flex;align-items:center;gap:4px;font-size:11px;
+           font-weight:700;color:var(--run)}
+@keyframes bp{0%,100%{opacity:1}50%{opacity:.4}}
+.whd .live i{width:5px;height:5px;border-radius:50%;background:var(--run);animation:bp 1.8s ease-in-out infinite}
+
+.one{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:12px;
+     align-items:center;padding:7px 20px 7px 22px}
+.one + .one:before{content:"";position:absolute;left:22px;right:20px;top:0;height:1px;background:var(--line)}
+.one .a{min-width:0;display:flex;align-items:center;gap:8px}
+.one .t{font-size:14px;font-weight:600;letter-spacing:-0.015em;color:var(--ink);
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one .s{font-size:11.5px;font-weight:600;flex:none}
+.one .s.on{color:var(--run)}.one .s.er{color:var(--err)}
+.one .s.wa{color:var(--warn)}.one .s.id{color:var(--faint)}
+.one .b{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:650;color:var(--dim)}
+.one .b b{color:var(--ink2);font-weight:700}
+.one .b .g{width:52px;text-align:right}
+.one .b .h{width:26px;text-align:right}
+.one .b .k{width:22px;text-align:right}
+.mk{top:8px;bottom:8px}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+
+ <div class="hdr">
+   <div class="h1">Sessions</div>
+   <div class="sum"><span><b class="v">3</b> running</span><span><b class="v">5</b> workspaces</span>
+     <span class="mono"><b class="v">61M</b> tokens</span></div>
+ </div>
+
+ <div class="seg">
+   <button class="on">By workspace</button><button>Recent</button><button>Running</button><button>All</button>
+ </div>
+
+ <div class="scroll">
+  <div style="display:flex;justify-content:flex-end;gap:10px;padding:2px 20px 0;
+              font-size:9.5px;font-weight:750;color:var(--faint);letter-spacing:.06em">
+    <span style="width:52px;text-align:right">TOKENS</span>
+    <span style="width:26px;text-align:right">SUB</span>
+    <span style="width:22px;text-align:right">CTX</span>
+  </div>
+
+  <div class="wg">
+    <div class="whd"><span class="nm">hermex</span><span class="ct mono">4</span>
+      <span class="fill"></span><span class="live"><i></i>2 running</span>
+      <span class="agg mono">↑<b>2.1M</b></span></div>
+
+    <a class="one live"><span class="mk run"></span>
+      <div class="a"><span class="t">Fix streaming reconnect</span><span class="s on">editing</span></div>
+      <div class="b mono"><span class="g">↑<b>1.2M</b></span><span class="h" style="color:var(--sub)"><b style="color:var(--sub)">3</b></span><span class="k"><b>76</b></span></div>
+    </a>
+    <a class="one live"><span class="mk run"></span>
+      <div class="a"><span class="t">Inbox card redesign</span><span class="s on">reading</span></div>
+      <div class="b mono"><span class="g">↑<b>410K</b></span><span class="h">·</span><span class="k"><b>44</b></span></div>
+    </a>
+    <a class="one">
+      <div class="a"><span class="t">Token counter drift</span><span class="s id">3d</span></div>
+      <div class="b mono"><span class="g">↑<b>120K</b></span><span class="h">·</span><span class="k"><b>12</b></span></div>
+    </a>
+    <a class="one">
+      <div class="a"><span class="t">iPad shell layout</span><span class="s id">4d</span></div>
+      <div class="b mono"><span class="g">↑<b>330K</b></span><span class="h">·</span><span class="k"><b>27</b></span></div>
+    </a>
+  </div>
+
+  <div class="wg">
+    <div class="whd"><span class="nm">.hermes</span><span class="ct mono">3</span>
+      <span class="fill"></span><span class="agg" style="color:var(--warn)">1 waiting</span>
+      <span class="agg mono">↑<b>62.5M</b></span></div>
+
+    <a class="one stall"><span class="mk blk"></span>
+      <div class="a"><span class="t">Cron job triage</span><span class="s wa">asked a question</span></div>
+      <div class="b mono"><span class="g">↑<b>55M</b></span><span class="h">·</span><span class="k"><b style="color:var(--err)">91</b></span></div>
+    </a>
+    <a class="one"><span class="mk done"></span>
+      <div class="a"><span class="t">Nightly skill audit</span><span class="s id">2h</span></div>
+      <div class="b mono"><span class="g">↑<b>5.4M</b></span><span class="h" style="color:var(--sub)"><b style="color:var(--sub)">5</b></span><span class="k"><b>22</b></span></div>
+    </a>
+    <a class="one">
+      <div class="a"><span class="t">Gateway restart audit</span><span class="s id">5d</span></div>
+      <div class="b mono"><span class="g">↑<b>2.1M</b></span><span class="h" style="color:var(--sub)"><b style="color:var(--sub)">2</b></span><span class="k"><b>31</b></span></div>
+    </a>
+  </div>
+
+  <div class="wg">
+    <div class="whd"><span class="nm">craft-hermes</span><span class="ct mono">2</span>
+      <span class="fill"></span><span class="agg" style="color:var(--err)">1 stopped</span>
+      <span class="agg mono">↑<b>1.0M</b></span></div>
+
+    <a class="one stall"><span class="mk err"></span>
+      <div class="a"><span class="t">Migrate settings store</span><span class="s er">tool error</span></div>
+      <div class="b mono"><span class="g">↑<b>820K</b></span><span class="h">·</span><span class="k"><b>38</b></span></div>
+    </a>
+    <a class="one">
+      <div class="a"><span class="t">Provider auth rollout</span><span class="s id">8d</span></div>
+      <div class="b mono"><span class="g">↑<b>190K</b></span><span class="h">·</span><span class="k"><b>7</b></span></div>
+    </a>
+  </div>
+
+  <div class="wg">
+    <div class="whd"><span class="nm">agent-skills</span><span class="ct mono">2</span>
+      <span class="fill"></span><span class="live"><i></i>1 running</span>
+      <span class="agg mono">↑<b>1.4M</b></span></div>
+
+    <a class="one live"><span class="mk run"></span>
+      <div class="a"><span class="t">Skill catalog merge</span><span class="s on">4 subagents</span></div>
+      <div class="b mono"><span class="g">↑<b>780K</b></span><span class="h" style="color:var(--sub)"><b style="color:var(--sub)">4</b></span><span class="k"><b>19</b></span></div>
+    </a>
+    <a class="one">
+      <div class="a"><span class="t">Plugin hygiene sweep</span><span class="s id">6d</span></div>
+      <div class="b mono"><span class="g">↑<b>640K</b></span><span class="h">·</span><span class="k"><b>15</b></span></div>
+    </a>
+  </div>
+
+  <div class="wg">
+    <div class="whd"><span class="nm">agent-skills-shared</span><span class="ct mono">2</span>
+      <span class="fill"></span><span class="agg">idle</span>
+      <span class="agg mono">↑<b>530K</b></span></div>
+
+    <a class="one">
+      <div class="a"><span class="t">Catalog dedupe pass</span><span class="s id">11d</span></div>
+      <div class="b mono"><span class="g">↑<b>380K</b></span><span class="h">·</span><span class="k"><b>9</b></span></div>
+    </a>
+    <a class="one">
+      <div class="a"><span class="t">View generation audit</span><span class="s id">13d</span></div>
+      <div class="b mono"><span class="g">↑<b>150K</b></span><span class="h">·</span><span class="k"><b>5</b></span></div>
+    </a>
+  </div>
+
+ </div>
+ <div class="safe"></div>
+ <div class="home"></div>
+</div>

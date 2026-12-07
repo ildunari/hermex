@@ -1,0 +1,167 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_ind.css">
+<style>
+/* E — LIVE PULSE: activity itself is the visual. Each card carries a
+      sparkline of recent tool-call rate; running cards animate it.
+      State lives in the waveform, not in a badge. */
+.scroll{padding:0 16px 30px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:17px;
+    padding:12px 15px 11px;margin-bottom:9px;position:relative;overflow:hidden;
+    box-shadow:0 1px 2px rgba(20,16,10,.04),0 8px 20px -14px rgba(20,16,10,.2)}
+.ptop{display:flex;align-items:center;gap:9px}
+.ptop .t{font-size:16px;font-weight:730;letter-spacing:-0.02em;flex:1;min-width:0;
+         white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptop .a{font-size:11.5px;font-weight:750;color:var(--faint);flex:none;font-variant-numeric:tabular-nums}
+.pm{font-size:11.5px;font-weight:600;color:var(--dim);margin-top:3px}
+/* waveform */
+.wave{display:flex;align-items:flex-end;gap:2px;height:24px;margin:10px 0 2px}
+.wave i{flex:1;border-radius:1.5px;background:#E4DED2;min-height:2px}
+.wave.run i{background:var(--green);opacity:.42}
+.wave.run i:nth-last-child(-n+6){opacity:.9;animation:wv 1.5s ease-in-out infinite}
+.wave.run i:nth-last-child(1){animation-delay:0s}
+.wave.run i:nth-last-child(2){animation-delay:.1s}
+.wave.run i:nth-last-child(3){animation-delay:.2s}
+.wave.run i:nth-last-child(4){animation-delay:.3s}
+.wave.run i:nth-last-child(5){animation-delay:.4s}
+.wave.run i:nth-last-child(6){animation-delay:.5s}
+@keyframes wv{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.wave i{transform-origin:bottom}
+.wave.err i{background:#E8A99D}
+.wave.err i:nth-last-child(-n+3){background:var(--red);animation:railpulse 2s ease-in-out infinite}
+@keyframes railpulse{0%,100%{opacity:1}50%{opacity:.3}}
+.wave.done i{background:#A9C2EE}
+.wave.blk i{background:#E4C583}
+.pfoot{display:flex;align-items:center;gap:11px;padding-top:9px;margin-top:5px;
+       border-top:1px solid var(--line2)}
+.pv{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:750;
+    color:var(--dim);font-variant-numeric:tabular-nums}
+.pv .i{opacity:.55;font-size:11px}
+.pv.g{color:var(--green)}.pv.r{color:var(--red)}.pv.a{color:#A76A05}
+.psep{flex:1}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1">Sessions</div>
+   <div class="sub"><b>3 running</b> · last hour of activity</div>
+ </div>
+ <div class="scroll" style="margin-top:16px">
+
+  <div class="pc">
+    <div class="ptop"><span class="live-dot"></span>
+      <span class="t">Fix streaming reconnect</span><span class="a">now</span></div>
+    <div class="pm">hermex · claude-opus-5 · 76% context</div>
+    <div class="wave run">
+      <i style="height:22%"></i><i style="height:38%"></i><i style="height:30%"></i><i style="height:55%"></i>
+      <i style="height:44%"></i><i style="height:70%"></i><i style="height:52%"></i><i style="height:83%"></i>
+      <i style="height:61%"></i><i style="height:92%"></i><i style="height:74%"></i><i style="height:100%"></i>
+      <i style="height:66%"></i><i style="height:88%"></i><i style="height:71%"></i><i style="height:95%"></i>
+      <i style="height:80%"></i><i style="height:62%"></i><i style="height:90%"></i><i style="height:77%"></i>
+    </div>
+    <div class="pfoot">
+      <span class="pv g">◐ streaming</span>
+      <span class="pv"><span class="agents"><i></i><i></i><i></i></span>&nbsp;3</span>
+      <span class="pv"><span class="i">↕</span>1.2M/340K</span>
+      <span class="psep"></span>
+      <span class="pv"><span class="i">⚒</span>47</span>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ptop"><span class="live-dot r"></span>
+      <span class="t">Migrate settings store</span><span class="a">14m</span></div>
+    <div class="pm">craft-hermes · gpt-5.6-sol · 38% context</div>
+    <div class="wave err">
+      <i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:75%"></i>
+      <i style="height:55%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:58%"></i>
+      <i style="height:70%"></i><i style="height:44%"></i><i style="height:52%"></i><i style="height:36%"></i>
+      <i style="height:28%"></i><i style="height:20%"></i><i style="height:14%"></i><i style="height:9%"></i>
+      <i style="height:5%"></i><i style="height:22%"></i><i style="height:14%"></i><i style="height:8%"></i>
+    </div>
+    <div class="pfoot">
+      <span class="pv r">✕ tool error, stopped</span>
+      <span class="pv"><span class="i">↕</span>820K/96K</span>
+      <span class="psep"></span>
+      <span class="pv"><span class="i">⚒</span>18</span>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ptop"><span class="live-dot b" style="animation:none"></span>
+      <span class="t">Nightly skill audit</span><span class="a">2h</span></div>
+    <div class="pm">.hermes · grok-4.6 · 22% context</div>
+    <div class="wave done">
+      <i style="height:35%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:64%"></i>
+      <i style="height:88%"></i><i style="height:79%"></i><i style="height:95%"></i><i style="height:83%"></i>
+      <i style="height:100%"></i><i style="height:76%"></i><i style="height:68%"></i><i style="height:82%"></i>
+      <i style="height:59%"></i><i style="height:47%"></i><i style="height:38%"></i><i style="height:26%"></i>
+      <i style="height:18%"></i><i style="height:11%"></i><i style="height:6%"></i><i style="height:3%"></i>
+    </div>
+    <div class="pfoot">
+      <span class="pv" style="color:var(--blue)">✓ finished clean</span>
+      <span class="pv"><span class="agents warm"><i></i><i></i><i></i><i></i><i></i></span>&nbsp;5</span>
+      <span class="pv"><span class="i">↕</span>5.4M/1.1M</span>
+      <span class="psep"></span>
+      <span class="pv"><span class="i">⚒</span>212</span>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ptop"><span class="live-dot a"></span>
+      <span class="t">Cron job triage</span><span class="a">4h</span></div>
+    <div class="pm">.hermes · sol · 91% context</div>
+    <div class="wave blk">
+      <i style="height:66%"></i><i style="height:80%"></i><i style="height:59%"></i><i style="height:88%"></i>
+      <i style="height:72%"></i><i style="height:94%"></i><i style="height:61%"></i><i style="height:77%"></i>
+      <i style="height:48%"></i><i style="height:30%"></i><i style="height:4%"></i><i style="height:4%"></i>
+      <i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i>
+      <i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i>
+    </div>
+    <div class="pfoot">
+      <span class="pv a">⏸ waiting on input</span>
+      <span class="pv"><span class="i">↕</span>55M/4.2M</span>
+      <span class="psep"></span>
+      <span class="pv"><span class="i">⚒</span>903</span>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ptop"><span class="live-dot"></span>
+      <span class="t">Inbox card redesign</span><span class="a">now</span></div>
+    <div class="pm">hermex · claude-opus-5 · 44% context</div>
+    <div class="wave run">
+      <i style="height:18%"></i><i style="height:30%"></i><i style="height:24%"></i><i style="height:46%"></i>
+      <i style="height:36%"></i><i style="height:58%"></i><i style="height:42%"></i><i style="height:66%"></i>
+      <i style="height:50%"></i><i style="height:74%"></i><i style="height:58%"></i><i style="height:86%"></i>
+      <i style="height:64%"></i><i style="height:78%"></i><i style="height:68%"></i><i style="height:90%"></i>
+      <i style="height:72%"></i><i style="height:84%"></i><i style="height:76%"></i><i style="height:96%"></i>
+    </div>
+    <div class="pfoot">
+      <span class="pv g">◐ editing SessionRowView.swift</span>
+      <span class="psep"></span>
+      <span class="pv"><span class="i">⚒</span>12</span>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ptop"><span class="live-dot idle"></span>
+      <span class="t">Token counter drift</span><span class="a">3d</span></div>
+    <div class="pm">hermex · deepseek-v4-pro · 12% context</div>
+    <div class="wave">
+      <i style="height:20%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:24%"></i>
+      <i style="height:12%"></i><i style="height:18%"></i><i style="height:8%"></i><i style="height:14%"></i>
+      <i style="height:6%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i>
+      <i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i>
+      <i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i>
+    </div>
+    <div class="pfoot">
+      <span class="pv">idle</span>
+      <span class="pv"><span class="i">↕</span>120K/31K</span>
+      <span class="psep"></span>
+      <span class="pv"><span class="i">⚒</span>9</span>
+    </div>
+  </div>
+
+ </div>
+ <div class="home"></div>
+</div>

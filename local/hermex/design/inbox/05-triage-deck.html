@@ -1,0 +1,97 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+body{background:#EFEBE3}
+.screen{background:#EFEBE3}
+.deck{position:relative;padding:14px 20px 0;display:flex;flex-direction:column;flex:none}
+.stack{position:relative;height:320px;flex:none}
+.s3,.s2{position:absolute;left:20px;right:20px;border-radius:22px;background:#fff;
+        border:1px solid #E4DDD0;box-shadow:0 4px 14px -10px rgba(20,16,10,.3);overflow:hidden}
+.s3{top:0;height:96px;transform:scale(.90);opacity:.55}
+.s2{top:0;height:96px;transform:scale(.95) translateY(9px);opacity:.85;left:14px;right:14px}
+.ghost{padding:13px 16px}
+.ghost .g1{height:9px;width:120px;border-radius:5px;background:#E8E1D5}
+.ghost .g2{height:13px;width:200px;border-radius:6px;background:#EDE7DC;margin-top:9px}
+.top{position:absolute;top:20px;left:0;right:0;background:#fff;border-radius:22px;border:1px solid #E2DACC;
+     box-shadow:0 3px 8px rgba(20,16,10,.05),0 20px 40px -24px rgba(20,16,10,.35);padding:17px 17px 0}
+.kicker{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.wait{font:800 12.5px/1 -apple-system,system-ui;color:var(--red);font-variant-numeric:tabular-nums}
+.big{font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1.22}
+.qs{font-size:15px;font-weight:600;color:var(--ink2);line-height:1.42;margin-top:8px}
+.qs code{font:700 14px "SF Mono",ui-monospace,monospace;background:#F2EEE6;border:1px solid var(--line);
+         border-radius:6px;padding:2px 5px}
+.diff{margin-top:11px;border-radius:11px;overflow:hidden;border:1px solid var(--line)}
+.diff div{font:600 12px/1.65 "SF Mono",ui-monospace,monospace;padding:4px 10px;white-space:nowrap;
+          overflow:hidden;text-overflow:ellipsis}
+.diff .m{background:#FBECE9;color:#93281A}
+.diff .p{background:#E9F5EE;color:#166B3D}
+.acts{display:flex;gap:9px;margin-top:14px;padding-bottom:14px}
+.acts button{flex:1;height:48px;border:0;border-radius:14px;font-weight:800;font-size:15px;
+             display:flex;align-items:center;justify-content:center;gap:7px}
+.deny{background:#fff;color:#93281A;border:1.5px solid #E9CFC9 !important}
+.appr{background:var(--green);color:#fff}
+.util{display:flex;justify-content:space-between;align-items:center;
+      border-top:1px solid var(--line2);padding:11px 2px 12px}
+.u{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;color:var(--dim)}
+.u .k{width:24px;height:24px;border-radius:8px;background:#F0ECE3;border:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#57534C}
+.bottom{flex:1;padding:6px 20px 26px;display:flex;flex-direction:column}
+.next{margin:0 0 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.62);padding:12px 14px}
+.nlab{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+.nrow{display:flex;align-items:center;gap:10px;padding:5px 0}
+.nrow .nd{width:7px;height:7px;border-radius:50%;flex:none}
+.nrow .nt{font-size:14px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrow .nw{font-size:12px;font-weight:750;color:var(--dim);font-variant-numeric:tabular-nums}
+.prog{display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:11px;margin-top:auto}
+.prog i{width:7px;height:7px;border-radius:50%;background:#D8D1C4}
+.prog i.on{background:var(--ink);width:22px;border-radius:4px}
+.count{text-align:center;font-size:13px;font-weight:700;color:var(--ink2)}
+.count span{color:var(--dim);font-weight:600}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1" style="font-size:30px">Triage</div>
+   <div class="sub">One decision at a time · <b>3 left</b></div>
+ </div>
+
+ <div class="deck">
+   <div class="stack">
+     <div class="s3"><div class="ghost"><div class="g1"></div><div class="g2"></div></div></div>
+     <div class="s2"><div class="ghost"><div class="g1"></div><div class="g2"></div></div></div>
+
+     <div class="top">
+       <div class="kicker">
+         <div class="meta">hermex <i class="dot"></i> claude-opus-5</div>
+         <div class="wait">waiting 14m</div>
+       </div>
+       <div class="big">Fix streaming reconnect</div>
+       <div class="qs">Approve write to <code>StreamController.swift</code>?</div>
+       <div class="diff">
+         <div class="m">− retry(after: 0.5)</div>
+         <div class="p">+ retry(after: backoff.next())</div>
+       </div>
+       <div class="acts">
+         <button class="deny">← &nbsp;Deny</button>
+         <button class="appr">Approve&nbsp; →</button>
+       </div>
+       <div class="util">
+         <div class="u"><span class="k">↑</span> full diff</div>
+         <div class="u"><span class="k">↓</span> snooze 1h</div>
+       </div>
+     </div>
+   </div>
+ </div>
+
+ <div class="bottom">
+   <div class="next">
+     <div class="nlab">Next in queue</div>
+     <div class="nrow"><span class="nd" style="background:var(--amber)"></span>
+       <span class="nt">Migrate settings store</span><span class="nw">6m</span></div>
+     <div class="nrow"><span class="nd" style="background:var(--faint)"></span>
+       <span class="nt">Nightly skill audit</span><span class="nw">2m</span></div>
+   </div>
+   <div class="prog"><i class="on"></i><i></i><i></i></div>
+   <div class="count">1 of 3 <span>· 2 approvals, 1 question</span></div>
+ </div>
+ <div class="home"></div>
+</div>

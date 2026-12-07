@@ -1,0 +1,81 @@
+/* ===== SHARED INDICATOR VOCABULARY =====
+   Same signals in every variant; only the arrangement changes.
+   Signals: state (running/done/error/idle) · subagents · tokens up/down
+            · tool calls · context % · model · workspace · age          */
+
+/* -- subagent stack: overlapping pips, count grows the cluster -- */
+.agents{display:inline-flex;align-items:center;flex-direction:row-reverse}
+.agents i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--card);
+          margin-right:-4px;background:var(--blue);flex:none;
+          box-shadow:0 0 0 .5px rgba(20,16,10,.06)}
+.agents i:last-child{margin-right:0}
+.agents.warm i{background:#7C5CE0}
+.agents .n{margin-left:9px;font-size:11.5px;font-weight:800;color:var(--dim);
+           font-variant-numeric:tabular-nums;order:-1;margin-right:0}
+.agents.sm i{width:11px;height:11px;margin-right:-4px}
+
+/* -- token flow glyph -- */
+.tok{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums;
+     font-size:11.5px;font-weight:750;color:var(--dim)}
+.tok u{text-decoration:none;color:#6E6A63}
+.tok .ar{font-size:9px;line-height:1;opacity:.75}
+.tok .up{color:var(--blue)}
+.tok .dn{color:#8B5CF6}
+
+/* -- tiny glyphs -- */
+.gl{width:13px;height:13px;flex:none;opacity:.5}
+.stat{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+      color:var(--dim);font-variant-numeric:tabular-nums}
+
+/* -- context ring -- */
+.ring{width:17px;height:17px;border-radius:50%;flex:none;
+      background:conic-gradient(var(--ink2) var(--p),#E7E1D6 0);position:relative}
+.ring:after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--card)}
+.ring.hot{background:conic-gradient(var(--amber) var(--p),#E7E1D6 0)}
+.ring.crit{background:conic-gradient(var(--red) var(--p),#E7E1D6 0)}
+
+/* ===== STATE MOTION ===== */
+
+/* running: beam travels the border */
+@keyframes beam{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.st-run{position:relative}
+.st-run:before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;
+  background:linear-gradient(100deg,transparent 18%,var(--green) 38%,#7BE3AC 50%,var(--green) 62%,transparent 82%);
+  background-size:200% 100%;animation:beam 2.4s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+/* done: cool blue sweep, settles */
+.st-done:before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;
+  background:linear-gradient(100deg,transparent 22%,var(--blue) 45%,#9DBEFF 52%,var(--blue) 59%,transparent 78%);
+  background-size:200% 100%;animation:beam 3.6s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.st-done{position:relative}
+
+/* error: slow red breathing halo */
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(211,63,44,.30),0 0 0 1.5px rgba(211,63,44,.55)}
+                 50%{box-shadow:0 0 0 7px rgba(211,63,44,0),0 0 0 1.5px rgba(211,63,44,.85)}}
+.st-err{animation:pulse 2.6s ease-in-out infinite}
+
+/* blocked: amber, no motion — it is not doing anything */
+.st-block{box-shadow:0 0 0 1.5px rgba(217,138,6,.5)}
+
+/* live dot */
+@keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;
+          animation:breathe 1.9s ease-in-out infinite}
+.live-dot.b{background:var(--blue)}
+.live-dot.r{background:var(--red)}
+.live-dot.a{background:var(--amber);animation:none}
+.live-dot.idle{background:var(--faint);animation:none}
+
+/* streaming caret */
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.caret{display:inline-block;width:2px;height:11px;background:var(--green);
+       vertical-align:-1px;animation:blink 1.05s steps(1) infinite}
+
+/* activity sparkline bars */
+.spark{display:inline-flex;align-items:flex-end;gap:1.5px;height:13px}
+.spark i{width:2.5px;border-radius:1px;background:#D6CFC2}
+.spark.on i{background:var(--green);opacity:.8}

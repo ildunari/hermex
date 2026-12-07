@@ -1,0 +1,71 @@
+:root{
+  --bg:#F6F3ED; --card:#FFFFFF; --ink:#12110F; --ink2:#3A3733;
+  --dim:#8E8A82; --faint:#B4AFA6; --line:#E8E2D7; --line2:#F0EBE1;
+  --accent:#FF6A1A; --green:#1E9C56; --amber:#D98A06; --red:#D33F2C; --blue:#2F66D6;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{width:430px;height:932px;overflow:hidden}
+body{
+  background:var(--bg); color:var(--ink);
+  font:400 16px/1.35 -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;
+  letter-spacing:-0.01em;
+}
+.screen{width:430px;height:932px;display:flex;flex-direction:column;position:relative}
+
+/* status bar */
+.sb{height:54px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 30px 8px;font-size:15px;font-weight:600}
+.sb .r{display:flex;gap:6px;align-items:center}
+.sb .bat{width:24px;height:12px;border:1.5px solid var(--ink);border-radius:3.5px;position:relative;opacity:.85}
+.sb .bat:before{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:14px;
+  background:var(--ink);border-radius:1.5px}
+.sb .bat:after{content:"";position:absolute;right:-3.5px;top:3.5px;width:2px;height:5px;
+  background:var(--ink);border-radius:0 1.5px 1.5px 0;opacity:.5}
+.sb .sig{width:17px;height:11px;background:
+  linear-gradient(to top,var(--ink) 4px,transparent 0) 0 100%/3px 4px no-repeat,
+  linear-gradient(to top,var(--ink) 7px,transparent 0) 5px 100%/3px 7px no-repeat,
+  linear-gradient(to top,var(--ink) 10px,transparent 0) 10px 100%/3px 10px no-repeat,
+  linear-gradient(to top,var(--ink) 11px,transparent 0) 15px 100%/2px 11px no-repeat}
+
+/* headers */
+.hdr{padding:6px 22px 0;flex:none}
+.h1{font-size:34px;font-weight:800;letter-spacing:-0.035em;line-height:1.05}
+.sub{margin-top:5px;font-size:14.5px;color:var(--dim);font-weight:500}
+.sub b{color:var(--ink2);font-weight:700}
+
+.scroll{flex:1;overflow:hidden;padding:0 16px 108px}
+.sect{display:flex;align-items:center;gap:8px;padding:20px 6px 9px}
+.sect .t{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.sect .l{flex:1;height:1px;background:var(--line)}
+
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);
+      box-shadow:0 1px 2px rgba(20,16,10,.04),0 6px 16px -10px rgba(20,16,10,.14)}
+.meta{font-size:12.5px;font-weight:600;color:var(--dim);display:flex;align-items:center;gap:6px}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--faint);flex:none}
+.ttl{font-size:17px;font-weight:750;letter-spacing:-0.02em;line-height:1.25}
+.code{font:600 12.5px/1.45 "SF Mono",ui-monospace,Menlo,monospace;background:#F4F1EA;
+      border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:#2A2723;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:0;border-radius:11px;font:700 14px/1 -apple-system,system-ui;padding:10px 14px;
+     display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{background:var(--ink);color:#fff}
+.btn.g{background:var(--green);color:#fff}
+.btn.o{background:transparent;color:var(--ink2);border:1.5px solid var(--line);}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;
+      font-size:11.5px;font-weight:750;padding:4px 9px;letter-spacing:.005em}
+.pill.live{background:rgba(30,156,86,.12);color:var(--green)}
+.pill.red{background:rgba(211,63,44,.11);color:var(--red)}
+.pill.amb{background:rgba(217,138,6,.13);color:#A76A05}
+.pill.gray{background:#F1EDE5;color:var(--dim)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);
+       box-shadow:0 0 0 3px rgba(30,156,86,.18)}
+.fabbar{position:absolute;left:0;right:0;bottom:0;height:112px;pointer-events:none;
+     background:linear-gradient(to top,var(--bg) 58%,rgba(246,243,237,.96) 78%,rgba(246,243,237,0));}
+.fab{position:absolute;right:20px;bottom:40px;height:52px;padding:0 22px;border-radius:26px;
+     background:var(--accent);color:#fff;font-weight:750;font-size:16px;display:flex;
+     align-items:center;gap:9px;box-shadow:0 10px 24px -8px rgba(255,106,26,.7)}
+.spine{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
+.hint{font-size:12px;font-weight:700;color:var(--dim);display:flex;align-items:center;gap:5px}
+.home{position:absolute;left:50%;transform:translateX(-50%);bottom:9px;width:140px;height:5px;
+      border-radius:3px;background:rgba(0,0,0,.25)}

@@ -1,0 +1,7 @@
+// Local-only personal fork identity. Shared.xcconfig includes this file last.
+DEVELOPMENT_TEAM = SV9Z2RG2A6
+APP_IDENTIFIER_SUFFIX =
+APP_BUNDLE_IDENTIFIER = com.ildunari.crafthermex
+APP_GROUP_IDENTIFIER = group.com.ildunari.crafthermex
+APP_DISPLAY_NAME = Craft-Hermex
+APP_URL_SCHEME_SUFFIX = -craft-hermex

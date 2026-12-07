@@ -1,0 +1,133 @@
+/* ============================================================
+   HERMEX SESSION LIST - Operate-mode foundation
+   Density 8. Cards are banned at this density; rows are separated
+   by hairlines and negative space. Numbers are mono and tabular.
+   Zero em-dashes. Middle-dot rationed to one per line.
+   ============================================================ */
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+:root{
+  /* cool neutral, no warm-craft beige */
+  --bg:#0E0F11;
+  --surface:#141517;
+  --line:#1F2124;
+  --line-strong:#2A2D31;
+  --ink:#F2F3F4;
+  --ink2:#C6CACF;
+  --dim:#9AA1A9;
+  --faint:#767D85;
+  /* single locked accent */
+  --accent:#3B82F6;
+  --run:#34D399;
+  --warn:#F5B841;
+  --err:#F26B5B;
+  --sub:#A78BFA;
+  --r:10px;
+}
+body{
+  font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:15px;line-height:1.45;letter-spacing:-0.011em;
+}
+.mono{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+.screen{width:430px;height:932px;position:relative;display:flex;flex-direction:column;
+        overflow:hidden;background:var(--bg)}
+
+/* status bar */
+.sb{height:54px;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 26px 7px;font-size:15px;font-weight:600;flex:none;color:var(--ink)}
+.sb .r{display:flex;align-items:center;gap:6px}
+.sig{width:17px;height:11px;background-image:
+  linear-gradient(to top,var(--ink) 3px,transparent 0),linear-gradient(to top,var(--ink) 6px,transparent 0),
+  linear-gradient(to top,var(--ink) 9px,transparent 0),linear-gradient(to top,var(--ink) 11px,transparent 0);
+  background-size:3px 11px;background-position:0 100%,4.7px 100%,9.4px 100%,14.1px 100%;
+  background-repeat:no-repeat}
+.bat{width:25px;height:12px;border:1px solid var(--ink);border-radius:3.5px;position:relative;opacity:.9}
+.bat:before{content:"";position:absolute;inset:1.5px;width:62%;background:var(--ink);border-radius:1.5px}
+.bat:after{content:"";position:absolute;right:-3.5px;top:3.5px;width:2px;height:5px;
+           background:var(--ink);border-radius:0 1.5px 1.5px 0;opacity:.5}
+
+/* header: title + live summary. No eyebrow. */
+.hdr{padding:8px 20px 0;flex:none}
+.h1{font-size:27px;font-weight:700;letter-spacing:-0.035em;line-height:1}
+.sum{margin-top:7px;display:flex;align-items:center;gap:14px;
+     font-size:12.5px;font-weight:600;color:var(--dim)}
+.sum b{color:var(--ink2);font-weight:700}
+.sum .v{color:var(--ink);font-weight:700}
+
+/* segmented filter */
+.seg{display:flex;gap:2px;margin:11px 20px 0;background:var(--surface);
+     border-radius:9px;padding:2.5px;flex:none}
+.seg button{flex:1;border:0;background:transparent;color:var(--dim);
+            font:650 12.5px/1 inherit;padding:7px 0;border-radius:7px;letter-spacing:-0.01em}
+.seg button.on{background:var(--line-strong);color:var(--ink)}
+
+.scroll{flex:1;overflow:hidden;margin-top:2px;min-height:0}
+
+/* ---- section label: plain, sentence case, not an uppercase eyebrow ---- */
+.sec{display:flex;align-items:baseline;justify-content:space-between;
+     padding:13px 20px 5px}
+.sec .l{font-size:12.5px;font-weight:700;color:var(--dim);letter-spacing:-0.005em}
+.sec .c{font-size:12px;font-weight:650;color:var(--faint)}
+
+/* ---- the row. no card, no border, hairline separated ---- */
+.row{position:relative;padding:9px 20px 10px 22px;display:block}
+.row + .row:before{content:"";position:absolute;left:22px;right:20px;top:0;
+                   height:1px;background:var(--line)}
+
+.rt{display:flex;align-items:center;gap:9px}
+.title{font-size:15.5px;font-weight:650;letter-spacing:-0.02em;color:var(--ink);
+       flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.when{font-size:11.5px;font-weight:650;color:var(--faint);flex:none}
+
+/* second line: state text carries meaning, not a badge */
+.rs{font-size:12.5px;font-weight:550;color:var(--ink2);margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs .on{color:var(--run);font-weight:650}
+.rs .er{color:var(--err);font-weight:650}
+.rs .wa{color:var(--warn);font-weight:650}
+
+/* third line: metrics, mono, quiet */
+.rm{display:flex;align-items:center;gap:12px;margin-top:6px;
+    font-size:11.5px;font-weight:600;color:var(--dim)}
+.rm .m{display:inline-flex;align-items:center;gap:4px}
+.rm .m b{color:var(--ink2);font-weight:700}
+
+/* state marker: a 2px left bar, only for non-idle. Not a dot. */
+.mk{position:absolute;left:8px;top:13px;bottom:13px;width:3px;border-radius:2px;
+    background:transparent}
+.mk.run{background:var(--run)}
+.mk.err{background:var(--err)}
+.mk.blk{background:var(--warn)}
+.mk.done{background:var(--accent)}
+
+/* subagent count: overlapped bars, not avatar pips */
+.ag{display:inline-flex;align-items:center;gap:5px}
+.ag .st{display:inline-flex;align-items:flex-end;gap:1.5px;height:9px}
+.ag .st i{width:2px;height:100%;background:var(--sub);border-radius:1px;opacity:.85}
+.ag b{color:var(--sub);font-weight:700}
+
+/* context: a 2px underline meter, no filled track background */
+.ctx{position:relative;height:2.5px;width:24px;background:#33373C;border-radius:2px}
+.ctx i{position:absolute;left:0;top:0;bottom:0;background:var(--dim);border-radius:1px}
+.ctx.hot i{background:var(--warn)}
+.ctx.crit i{background:var(--err)}
+
+/* running: hairline above the row breathes. Motion is one thing, not five. */
+@keyframes sweep{0%{background-position:-40% 0}100%{background-position:140% 0}}
+.row.live:before{background:linear-gradient(90deg,var(--line) 0%,var(--line) 30%,
+                 rgba(52,211,153,.55) 50%,var(--line) 70%,var(--line) 100%);
+                 background-size:250% 100%;animation:sweep 3s linear infinite}
+@keyframes fade{0%,100%{opacity:.85}50%{opacity:.35}}
+.row.stall .mk{animation:fade 2.8s ease-in-out infinite}
+
+.safe{flex:none;height:30px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+      width:139px;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+
+@media (prefers-reduced-motion:reduce){
+  .row.live:before{animation:none;background:var(--line)}
+  .row.stall .mk{animation:none}
+}

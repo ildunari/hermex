@@ -1,0 +1,107 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+.r{padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:11px}
+.r .ttl{font-size:15.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:12.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;flex:none}
+.exp{padding:0;margin-bottom:11px;overflow:hidden;border-color:#DED6C8;
+     box-shadow:0 2px 4px rgba(20,16,10,.05),0 18px 40px -18px rgba(20,16,10,.3)}
+.eh{padding:14px 15px 0;display:flex;align-items:flex-start;gap:10px}
+.eb{padding:12px 15px 0}
+.turn{border-left:2px solid var(--line);padding:2px 0 2px 11px;margin-bottom:9px}
+.who{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.txt{font-size:14px;font-weight:500;color:var(--ink2);line-height:1.42}
+.tools{display:flex;gap:6px;margin-top:2px;flex-wrap:wrap}
+.tchip{font:650 11px/1 "SF Mono",monospace;background:#F4F1EA;border:1px solid var(--line);
+       border-radius:6px;padding:5px 7px;color:#57534C}
+.eacts{display:flex;gap:7px;padding:13px 15px 14px;margin-top:4px;border-top:1px solid var(--line2)}
+.eacts .btn{flex:1;padding:10px 0;font-size:13.5px}
+.grip{display:flex;flex-direction:column;gap:2.5px;align-items:center;padding:8px 0 10px}
+.grip i{width:26px;height:3px;border-radius:2px;background:#DDD6CA}
+.peek{position:relative;margin-bottom:8px;border-radius:var(--r);overflow:hidden}
+.peekbg{position:absolute;inset:0;background:var(--green);display:flex;align-items:center;
+        padding-left:22px;color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.02em;gap:7px}
+.peekfg{position:relative;transform:translateX(74px);padding-right:86px}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1">Sessions</div>
+   <div class="sub"><b>2 need you</b> · 3 running · 21 total</div>
+ </div>
+ <div class="scroll">
+
+  <div class="card r">
+    <span class="pulse"></span>
+    <span class="ttl">Token counter drift</span>
+    <span class="pill amb">1 ask</span>
+    <span class="tm">2m</span>
+  </div>
+
+  <div class="card exp">
+    <div class="eh">
+      <span class="pulse" style="margin-top:6px"></span>
+      <div style="flex:1;min-width:0">
+        <div class="ttl">Fix streaming reconnect</div>
+        <div class="meta" style="margin-top:4px">hermex <i class="dot"></i> opus-5 <i class="dot"></i> 76% context</div>
+      </div>
+      <span class="tm">3m</span>
+    </div>
+    <div class="eb">
+      <div class="turn">
+        <div class="who">You</div>
+        <div class="txt">The reconnect drops the first token after resume. Fix it properly, not with a sleep.</div>
+      </div>
+      <div class="turn" style="border-color:#CFE3D6">
+        <div class="who">Opus</div>
+        <div class="txt">Found it — the buffer flushes before the stream id is reassigned. Rewriting the backoff to key off the resume cursor.</div>
+        <div class="tools">
+          <span class="tchip">edit StreamController.swift</span>
+          <span class="tchip">run 48 tests ✓</span>
+        </div>
+      </div>
+    </div>
+    <div class="eacts">
+      <button class="btn o">Steer</button>
+      <button class="btn o">Stop</button>
+      <button class="btn p">Open ›</button>
+    </div>
+    <div class="grip"><i></i><i></i></div>
+  </div>
+
+  <div class="peek">
+    <div class="peekbg">✓ &nbsp;Approve</div>
+    <div class="card r peekfg">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--red);flex:none;
+                   box-shadow:0 0 0 3px rgba(211,63,44,.15)"></span>
+      <span class="ttl">Migrate settings store</span>
+      <span class="pill red">blocked 14m</span>
+    </div>
+  </div>
+
+  <div class="card r">
+    <span style="width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none"></span>
+    <span class="ttl">Nightly skill audit</span>
+    <span class="tm">6h</span>
+  </div>
+  <div class="card r">
+    <span style="width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none"></span>
+    <span class="ttl">Langmuir proof figures</span>
+    <span class="tm">3h</span>
+  </div>
+  <div class="card r">
+    <span style="width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none"></span>
+    <span class="ttl">PCL mesophase notes</span>
+    <span class="tm">1d</span>
+  </div>
+  <div class="card r">
+    <span style="width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none"></span>
+    <span class="ttl">Cron job triage</span>
+    <span class="tm">2d</span>
+  </div>
+
+  <div class="hint" style="justify-content:center;padding:14px 0 0">tap to expand · long-press to peek · swipe to act</div>
+ </div>
+ <div class="fabbar"></div>
+ <div class="fab">＋ Chat</div>
+ <div class="home"></div>
+</div>

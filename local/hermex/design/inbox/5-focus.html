@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><title>5 Focus</title>
+<link rel="stylesheet" href="_op.css">
+<style>
+/* 5 - FOCUS. Typographic hierarchy does the work of containers.
+      Active sessions get large type and full metrics; everything dormant
+      collapses to a quiet one-line index. Scale is the signal. */
+.lead{position:relative;display:block;padding:13px 20px 14px 22px}
+.lead + .lead:before{content:"";position:absolute;left:22px;right:20px;top:0;height:1px;background:var(--line)}
+.lead .t{font-size:17px;font-weight:700;letter-spacing:-0.028em;line-height:1.2;
+         white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .d{font-size:12.5px;font-weight:550;color:var(--ink2);margin-top:4px;
+         white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .d .on{color:var(--run);font-weight:650}
+.lead .d .er{color:var(--err);font-weight:650}
+.lead .d .wa{color:var(--warn);font-weight:650}
+.lead .f{display:flex;align-items:center;gap:12px;margin-top:7px;
+         font-size:11px;font-weight:650;color:var(--dim)}
+.lead .f b{color:var(--ink2);font-weight:700}
+.lead .mk{top:16px;bottom:16px;width:3px}
+
+.divider{padding:20px 20px 8px 22px;font-size:12px;font-weight:700;color:var(--dim)}
+.divider .n{color:var(--faint);font-weight:650}
+
+.idx{position:relative;display:flex;align-items:center;gap:10px;padding:6.5px 20px 6.5px 22px}
+.idx .t{font-size:13px;font-weight:550;color:var(--ink2);flex:1;min-width:0;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idx .m{font-size:11px;font-weight:650;color:var(--faint);flex:none}
+.idx .w{font-size:11px;font-weight:600;color:var(--faint);flex:none;width:38px;text-align:right}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+
+ <div class="hdr">
+   <div class="h1">Sessions</div>
+   <div class="sum"><span><b class="v">3</b> running</span><span><b class="v">8</b> subagents</span>
+     <span class="mono"><b class="v">61M</b> tokens</span></div>
+ </div>
+
+ <div class="seg">
+   <button class="on">All</button><button>Running</button><button>Needs input</button><button>Recent</button>
+ </div>
+
+ <div class="scroll" style="padding-top:2px">
+
+  <div class="divider" style="padding-top:12px">Needs you or running <span class="n mono">5</span></div>
+
+  <a class="lead live"><span class="mk run"></span>
+    <div class="t">Fix streaming reconnect</div>
+    <div class="d"><span class="on">Editing</span> StreamController.swift, 3 subagents out</div>
+    <div class="f mono"><span>hermex</span><span>opus-5</span>
+      <span>↑<b>1.2M</b> ↓<b>340K</b></span><span>ctx <b>76</b></span></div>
+  </a>
+
+  <a class="lead live"><span class="mk run"></span>
+    <div class="t">Skill catalog merge</div>
+    <div class="d"><span class="on">Running</span> 4 subagents in parallel</div>
+    <div class="f mono"><span>agent-skills</span><span>grok-4.6</span>
+      <span>↑<b>780K</b> ↓<b>150K</b></span><span>ctx <b>19</b></span></div>
+  </a>
+
+  <a class="lead live"><span class="mk run"></span>
+    <div class="t">Inbox card redesign</div>
+    <div class="d"><span class="on">Reading</span> SessionRowView.swift</div>
+    <div class="f mono"><span>hermex</span><span>opus-5</span>
+      <span>↑<b>410K</b> ↓<b>77K</b></span><span>ctx <b>44</b></span></div>
+  </a>
+
+  <a class="lead stall"><span class="mk blk"></span>
+    <div class="t">Cron job triage</div>
+    <div class="d"><span class="wa">Asked a question</span> about retry policy</div>
+    <div class="f mono"><span>.hermes</span><span>sol</span>
+      <span>↑<b>55M</b> ↓<b>4.2M</b></span><span style="color:var(--err)">ctx <b style="color:var(--err)">91</b></span></div>
+  </a>
+
+  <a class="lead stall"><span class="mk err"></span>
+    <div class="t">Migrate settings store</div>
+    <div class="d"><span class="er">Tool error</span> in write_file, stopped 14m ago</div>
+    <div class="f mono"><span>craft-hermes</span><span>sol</span>
+      <span>↑<b>820K</b> ↓<b>96K</b></span><span>ctx <b>38</b></span></div>
+  </a>
+
+  <div class="divider">Dormant <span class="n mono">12</span></div>
+
+  <a class="idx"><span class="t">Nightly skill audit</span>
+    <span class="m mono" style="color:var(--sub)">5 sub</span><span class="w mono">2h</span></a>
+  <a class="idx"><span class="t">Token counter drift</span>
+    <span class="m mono">↑120K</span><span class="w mono">3d</span></a>
+  <a class="idx"><span class="t">iPad shell layout</span>
+    <span class="m mono">↑330K</span><span class="w mono">4d</span></a>
+  <a class="idx"><span class="t">Gateway restart audit</span>
+    <span class="m mono" style="color:var(--sub)">2 sub</span><span class="w mono">5d</span></a>
+  <a class="idx"><span class="t">Plugin hygiene sweep</span>
+    <span class="m mono">↑640K</span><span class="w mono">6d</span></a>
+  <a class="idx"><span class="t">Provider auth rollout</span>
+    <span class="m mono">↑190K</span><span class="w mono">8d</span></a>
+  <a class="idx"><span class="t">Telegram gateway fix</span>
+    <span class="m mono">↑410K</span><span class="w mono">9d</span></a>
+
+ </div>
+ <div class="safe"></div>
+ <div class="home"></div>
+</div>

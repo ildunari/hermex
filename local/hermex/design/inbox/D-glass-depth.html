@@ -1,0 +1,116 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_ind.css">
+<style>
+/* D — GLASS DEPTH: dark frosted cards, state carried by ambient glow behind
+      the card rather than a border. Signals as luminous marks. */
+body{background:#111014}
+.screen{background:
+  radial-gradient(900px 500px at 15% -5%,rgba(47,102,214,.18),transparent 60%),
+  radial-gradient(700px 460px at 95% 22%,rgba(30,156,86,.13),transparent 62%),
+  #111014}
+.sb{color:#EFEDE9}
+.sb .bat{border-color:#EFEDE9}.sb .bat:before,.sb .bat:after{background:#EFEDE9}
+.sb .sig{background-image:
+  linear-gradient(to top,#EFEDE9 4px,transparent 0),linear-gradient(to top,#EFEDE9 7px,transparent 0),
+  linear-gradient(to top,#EFEDE9 10px,transparent 0),linear-gradient(to top,#EFEDE9 11px,transparent 0)}
+.h1{color:#F5F3EF}.sub{color:#A29D94}.sub b{color:#CFCAC2}
+.scroll{padding:0 16px 30px}
+.gc{position:relative;border-radius:18px;padding:14px 15px;margin-bottom:11px;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(20px);overflow:hidden}
+.glow{position:absolute;left:-30%;top:-120%;width:160%;height:340%;pointer-events:none;opacity:.55}
+.glow.run{background:radial-gradient(closest-side,rgba(30,220,130,.30),transparent 70%);
+          animation:drift 4.5s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translateX(-14%)}100%{transform:translateX(14%)}}
+.glow.err{background:radial-gradient(closest-side,rgba(255,70,50,.52),transparent 68%);
+          animation:railpulse 2.6s ease-in-out infinite}
+@keyframes railpulse{0%,100%{opacity:.6}50%{opacity:.18}}
+.glow.done{background:radial-gradient(closest-side,rgba(80,140,255,.26),transparent 70%)}
+.glow.blk{background:radial-gradient(closest-side,rgba(255,170,30,.42),transparent 70%)}
+.gt{font-size:16px;font-weight:700;letter-spacing:-0.02em;color:#F6F4F0;position:relative;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm{font-size:11.5px;font-weight:600;color:#A9A49B;margin-top:4px;position:relative}
+.gr{display:flex;align-items:center;gap:12px;margin-top:11px;position:relative}
+.gv{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:750;
+    color:#CFCAC2;font-variant-numeric:tabular-nums}
+.gv .ic{font-size:11px;opacity:.62}
+.gv.hi{color:#5FE39B}.gv.rd{color:#FF8A73}.gv.am{color:#F0B44A}
+.gsep{flex:1}
+.gage{font-size:11.5px;font-weight:750;color:#9B968D;font-variant-numeric:tabular-nums}
+.agents i{border-color:#1B1A1E}
+.bar{height:3px;border-radius:2px;background:rgba(255,255,255,.09);margin-top:11px;
+     position:relative;overflow:hidden}
+.bar span{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#3FD98A}
+.bar span.e{background:#FF6A55}.bar span.d{background:#6FA8FF}.bar span.w{background:#F0B44A}
+.bar span.h{background:#F0B44A}.bar span.c{background:#FF6A55}
+</style>
+<div class="screen">
+ <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><i class="bat"></i></span></div>
+ <div class="hdr">
+   <div class="h1">Sessions</div>
+   <div class="sub"><b>3 running</b> · 8 subagents · 61M tokens</div>
+ </div>
+ <div class="scroll" style="margin-top:16px">
+
+  <div class="gc"><div class="glow run"></div>
+    <div class="gt">Fix streaming reconnect</div>
+    <div class="gm">hermex · claude-opus-5</div>
+    <div class="gr">
+      <span class="gv hi">◐ streaming</span>
+      <span class="gv"><span class="agents"><i></i><i></i><i></i></span>&nbsp;3</span>
+      <span class="gv"><span class="ic">↕</span>1.2M / 340K</span>
+      <span class="gsep"></span><span class="gage">now</span>
+    </div>
+    <div class="bar"><span style="width:76%"></span></div>
+  </div>
+
+  <div class="gc"><div class="glow err"></div>
+    <div class="gt">Migrate settings store</div>
+    <div class="gm">craft-hermes · gpt-5.6-sol</div>
+    <div class="gr">
+      <span class="gv rd">✕ tool error</span>
+      <span class="gv"><span class="ic">↕</span>820K / 96K</span>
+      <span class="gv"><span class="ic">⚒</span>18</span>
+      <span class="gsep"></span><span class="gage">14m</span>
+    </div>
+    <div class="bar"><span class="e" style="width:38%"></span></div>
+  </div>
+
+  <div class="gc"><div class="glow done"></div>
+    <div class="gt">Nightly skill audit</div>
+    <div class="gm">.hermes · grok-4.6</div>
+    <div class="gr">
+      <span class="gv" style="color:#8FB8FF">✓ finished</span>
+      <span class="gv"><span class="agents warm"><i></i><i></i><i></i><i></i><i></i></span>&nbsp;5</span>
+      <span class="gv"><span class="ic">↕</span>5.4M / 1.1M</span>
+      <span class="gsep"></span><span class="gage">2h</span>
+    </div>
+    <div class="bar"><span class="d" style="width:22%"></span></div>
+  </div>
+
+  <div class="gc"><div class="glow run"></div>
+    <div class="gt">Inbox card redesign</div>
+    <div class="gm">hermex · claude-opus-5</div>
+    <div class="gr">
+      <span class="gv hi">◐ editing SessionRowView</span>
+      <span class="gv"><span class="ic">↕</span>410K / 77K</span>
+      <span class="gsep"></span><span class="gage">now</span>
+    </div>
+    <div class="bar"><span style="width:44%"></span></div>
+  </div>
+
+  <div class="gc"><div class="glow blk"></div>
+    <div class="gt">Cron job triage</div>
+    <div class="gm">.hermes · sol</div>
+    <div class="gr">
+      <span class="gv am">⏸ waiting</span>
+      <span class="gv"><span class="ic">↕</span>55M / 4.2M</span>
+      <span class="gv"><span class="ic">⚒</span>903</span>
+      <span class="gsep"></span><span class="gage">4h</span>
+    </div>
+    <div class="bar"><span class="w" style="width:91%"></span></div>
+  </div>
+
+ </div>
+ <div class="home"><style>.home{background:rgba(255,255,255,.32)}</style></div>
+</div>

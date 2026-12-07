@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E165B106-BC14-4CFB-8E89-F66F3C81990A",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "4F7A4BB0-A752-4D07-A8B1-E450B325E4A4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "model-picker-accessibility-xxxl_0_67C79092-5F98-49B6-A8F4-249E9D64CB60.png",
+        "timestamp" : 1786567376.283
+      }
+    ],
+    "testIdentifier" : "ModelPickerUITests/testProviderCardsRemainUsableAtLargestAccessibilityTextSize()",
+    "testIdentifierURL" : "test://com.apple.xcode/HermesMobile/HermesMobileUITests/ModelPickerUITests/testProviderCardsRemainUsableAtLargestAccessibilityTextSize"
+  }
+]
